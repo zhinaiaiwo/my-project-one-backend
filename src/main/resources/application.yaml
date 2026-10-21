@@ -73,6 +73,11 @@ spring:
       mail.smtp.timeout: 3000
       mail.smtp.writetimeout: 5000
 
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
 server:
   port: 8080
 
