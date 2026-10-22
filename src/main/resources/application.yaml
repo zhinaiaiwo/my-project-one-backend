@@ -2,36 +2,36 @@ spring:
   application:
     name: me-project-one
 
-#rabbitMQ:
-#  host: ${RABBIT_MQ_HOST:localhost}
-#  port: ${RABBIT_MQ_PORT:5672}
-#  user: ${RABBIT_MQ_USER:admin}
-#  password: ${RABBIT_MQ_PASSWORD:123456}
-#
-#
-#mysql:
-#  host: ${MYSQL_HOST:localhost}
-#  port: ${MYSQL_PORT:3306}
-#  user: ${MYSQL_USER:root}
-#  password: ${MYSQL_PASSWORD:123456}
-#  database: ${MYSQL_DATABASE: ''}
-#
-#redis:
-#  host: ${REDIS_HOST:localhost}
-#  port: ${REDIS_PORT:6379}
-#  password: ${REDIS_PASSWORD:123456}
-#
-#mail:
-#  host: ${SPRING_MAIL_HOST:smtp.163.com}
-#  password: ${SPRING_MAIL_PASS:SYtyVGEfejWbL73F}
-#  psrt: ${SPRING_MAIL_PORT:465}
-#  user: ${SPRING_MAIL_USER:spbttest@163.com}
+  #rabbitMQ:
+  #  host: ${RABBIT_MQ_HOST:localhost}
+  #  port: ${RABBIT_MQ_PORT:5672}
+  #  user: ${RABBIT_MQ_USER:admin}
+  #  password: ${RABBIT_MQ_PASSWORD:123456}
+  #
+  #
+  #mysql:
+  #  host: ${MYSQL_HOST:localhost}
+  #  port: ${MYSQL_PORT:3306}
+  #  user: ${MYSQL_USER:root}
+  #  password: ${MYSQL_PASSWORD:123456}
+  #  database: ${MYSQL_DATABASE: ''}
+  #
+  #redis:
+  #  host: ${REDIS_HOST:localhost}
+  #  port: ${REDIS_PORT:6379}
+  #  password: ${REDIS_PASSWORD:123456}
+  #
+  #mail:
+  #  host: ${SPRING_MAIL_HOST:smtp.163.com}
+  #  password: ${SPRING_MAIL_PASS:SYtyVGEfejWbL73F}
+  #  psrt: ${SPRING_MAIL_PORT:465}
+  #  user: ${SPRING_MAIL_USER:spbttest@163.com}
 
-#  jackson:
-#    date-format: yyyy-MM-dd HH:mm:ss
-#    time-zone: GMT+8
-#    serialization:
-#      write-dates-as-timestamps: false
+  #  jackson:
+  #    date-format: yyyy-MM-dd HH:mm:ss
+  #    time-zone: GMT+8
+  #    serialization:
+  #      write-dates-as-timestamps: false
 
   datasource:
     url: JDBC:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:''}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
@@ -80,4 +80,15 @@ spring:
 
 server:
   port: 8080
+
+
+mybatis-plus:
+  type-aliases-package: main.index.meprojectone.entity    # 别名扫描包
+#  —————————————————————— 以下全是默认值 —————————————————————— #
+  mapper-locations: classpath*:/mapper/**/*.xml           # xml 文件地址
+  configuration:
+    map-underscore-to-camel-case: true                    # 下划线 & 驼峰映射
+  global-config:
+    db-config:
+      id-type: auto                                       # 这个不是默认值
 
