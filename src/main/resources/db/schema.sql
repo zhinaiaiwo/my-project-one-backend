@@ -11,7 +11,7 @@ create table if not exists user
     age          int comment '年龄',
     phone        varchar(255) comment '联系方式（手机号）',
 
-    is_delete    boolean             not null default 0 comment '是否已删除，0：否， 1：是'
+    is_delete    boolean             not null default false comment '是否已删除，false：否， true：是'
 );
 
 create table if not exists admin
@@ -22,7 +22,7 @@ create table if not exists admin
     password  varchar(255)        not null comment '管理员账号密码',
     avatar    varchar(255)        not null comment '头像链接',
 
-    is_delete boolean             not null default 0 comment '是否已删除，0：否， 1：是'
+    is_delete boolean             not null default false comment '是否已删除，false：否， true：是'
 );
 
 create table if not exists user_emergency
@@ -51,7 +51,7 @@ create table if not exists family
     user_id     int          not null comment '创建家庭的用户 ID',
     create_time datetime     not null comment '创建时间',
 
-    is_delete   boolean      not null default 0 comment '是否已删除，0：否， 1：是'
+    is_delete   boolean      not null default false comment '是否已删除，false：否， true：是'
 );
 
 create table if not exists family_details
@@ -63,7 +63,7 @@ create table if not exists family_details
     personnel_type  int      not null comment '家庭人员类型（0：创建人，1：监护人，2：被监护人）',
     invitation_code varchar(8) comment '用户生成的家庭邀请码',
 
-    is_delete       boolean  not null default 0 comment '是否已删除，0：否， 1：是'
+    is_delete       boolean  not null default false comment '是否已删除，false：否， true：是'
 );
 
 
@@ -91,7 +91,7 @@ create table if not exists health_information
     record_time             datetime comment '记录时间',
     update_time             datetime comment '更新时间',
 
-    is_delete               boolean      not null default 0 comment '是否已删除，0：否， 1：是'
+    is_delete               boolean      not null default false comment '是否已删除，false：否， true：是'
 );
 
 create table if not exists information
@@ -106,6 +106,5 @@ create table if not exists information
     send_time  datetime not null comment '发送时间'
 );
 
-
-# TODO 还有表没建，明天继续
+# 备用表
 

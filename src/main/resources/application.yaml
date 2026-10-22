@@ -76,7 +76,7 @@ spring:
   sql:
     init:
       mode: always
-      schema-locations: classpath:db/schema.sql
+      schema-locations: classpath:db/init.sql
 
 server:
   port: 8080
@@ -91,4 +91,7 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto                                       # 这个不是默认值
+      logic-delete-field: isDelete                        # 全局逻辑删除的实体字段名，Boolean / Integer
+      logic-delete-value: 1                               # 逻辑已删除值 （默认值 1 ）
+      logic-not-delete-value: 0                           # 逻辑未删除值 （默认值 0 ）
 
