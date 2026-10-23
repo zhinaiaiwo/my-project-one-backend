@@ -1,7 +1,11 @@
 package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.DTO.LoginDto;
 import main.index.meprojectone.domain.entity.User;
+
+import java.util.Map;
 
 /**
  * <p>
@@ -13,4 +17,5 @@ import main.index.meprojectone.domain.entity.User;
  */
 public interface IUserService extends IService<User> {
 
+    Result<Map<String, Integer>> userLogin(LoginDto loginDto);
 }

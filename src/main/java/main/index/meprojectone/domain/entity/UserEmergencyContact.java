@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
+import main.index.meprojectone.enums.EmergencyContact;
 
 /**
  * <p>
@@ -38,7 +39,7 @@ public class UserEmergencyContact implements Serializable {
     private String name;
 
     @Schema(description = "【页面】关系：1 配偶 2 父亲 3 母亲 4 儿子 5 女儿 6 兄弟姐妹 7 朋友 8 其他")
-    private Integer relationship;
+    private EmergencyContact relationship;
 
     @Schema(description = "【页面】电话（user.emergency.phone）")
     private String phone;

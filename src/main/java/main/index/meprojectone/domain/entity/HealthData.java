@@ -2,14 +2,13 @@ package main.index.meprojectone.domain.entity;
 
 import java.math.BigDecimal;
 
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.time.LocalDateTime;
 import java.io.Serializable;
 import java.util.List;
 
+import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -76,7 +75,7 @@ public class HealthData implements Serializable {
     private String sleepQuality;
 
     @Schema(description = "【页面】症状多选（symptoms），JSON 数组，如 ['headache','fatigue']；无则 ['None']")
-//    @TableField(typeHandler = JacksonTypeHandler.class)
+    @TableField(typeHandler = JacksonTypeHandler.class)
     private List<String> symptoms;
 
     @Schema(description = "【页面】是否服药（isMedicationTaken）")
@@ -95,6 +94,7 @@ public class HealthData implements Serializable {
     private LocalDateTime updateTime;
 
     @Schema(description = "【技术】逻辑删除：0 未删除 / 1 已删除（列表“删除”按钮）")
+    @TableLogic(value = "0", delval = "1")
     private Integer deleted;
 
 

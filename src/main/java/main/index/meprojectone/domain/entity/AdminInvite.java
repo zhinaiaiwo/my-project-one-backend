@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
+import main.index.meprojectone.enums.inviteCodeStatus;
 
 /**
  * <p>
@@ -41,7 +42,7 @@ public class AdminInvite implements Serializable {
     private Long inviteeId;
 
     @Schema(description = "【页面】状态：-1 待使用 / 0 已过期 / 1 已使用（页面 InvitationCodeStatus）")
-    private Integer status;
+    private inviteCodeStatus status;
 
     @Schema(description = "【页面】过期时间（表格“过期时间”列）")
     private LocalDateTime expireTime;

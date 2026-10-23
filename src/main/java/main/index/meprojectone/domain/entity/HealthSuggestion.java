@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
+import main.index.meprojectone.enums.MessageStatus;
 
 /**
  * <p>
@@ -44,7 +45,7 @@ public class HealthSuggestion implements Serializable {
     private String content;
 
     @Schema(description = "【页面】是否已读：0 未读 / 1 已读（列表 status）")
-    private Integer isRead;
+    private MessageStatus isRead;
 
     @Schema(description = "【页面】发送/接收时间（SendTime、receivedTime、列表“发送时间”）")
     private LocalDateTime sendTime;

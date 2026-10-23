@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
+import main.index.meprojectone.enums.BindStatus;
 
 /**
  * <p>
@@ -38,7 +39,7 @@ public class AdminBindRequest implements Serializable {
     private Long adminId;
 
     @Schema(description = "【页面】状态：-1 待审批 / 0 已拒绝 / 1 已同意 / 2 已解除")
-    private Integer status;
+    private BindStatus status;
 
     @Schema(description = "【页面】申请时间")
     private LocalDateTime applyTime;
