@@ -3,12 +3,9 @@ package main.index.meprojectone.controller;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.DTO.LoginDto;
+import main.index.meprojectone.domain.DTO.RegisterDto;
 import main.index.meprojectone.service.IUserService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -28,9 +25,17 @@ public class UserController {
     private final IUserService  userService;
 
 
-    @PostMapping("/user")
+    @PostMapping("/login")
     Result<Map<String, Integer>> UserLogin(@RequestBody LoginDto loginDto) {
 
         return userService.userLogin(loginDto);
+    }
+
+
+    @PutMapping("/register")
+    Result<String> UserRegister(@RequestBody RegisterDto registerDto) {
+
+
+        return userService.Register(registerDto);
     }
 }
