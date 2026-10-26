@@ -1,0 +1,33 @@
+package main.index.meprojectone.expception;
+
+import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.exceptions.TokenExpiredException;
+import main.index.meprojectone.common.Result;
+import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    /** Token 过期：给前端明确提示，方便触发"重新登录" */
+    @ExceptionHandler(TokenExpiredException.class)
+    public Result handleTokenExpired(TokenExpiredException e) {
+        e.printStackTrace();
+        return Result.error("登录已过期，请重新登录");
+    }
+
+    /** 其他 JWT 异常：签名错误、格式错误、被篡改 */
+    @ExceptionHandler(JWTVerificationException.class)
+    public Result handleJwtException(JWTVerificationException e) {
+        e.printStackTrace();
+        return Result.error(StringUtils.hasLength(e.getMessage()) ? e.getMessage() : "Token 无效");
+    }
+
+    @ExceptionHandler
+    public Result ExceptionHandler(Exception e) {
+        e.printStackTrace();
+        return Result.error(StringUtils.hasLength(e.getMessage()) ? e.getMessage() : "操作失败");
+    }
+
+}

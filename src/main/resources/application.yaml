@@ -99,3 +99,16 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+
+jwt-ps:
+#  user 密钥
+  u-re-ps: 1234567890
+  u-acc-ps: 123789456
+
+# admin 密钥
+  a-re-ps: 0987654321
+  a-acc-ps: 9887321654
+
+  re-ttl: 604800000    # 一周
+  acc-ttl: 1800000    # 30 分钟
