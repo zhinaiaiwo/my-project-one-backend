@@ -2,7 +2,7 @@ spring:
   application:
     name: me-project-one
 
-  #rabbitMQ:
+  # rabbitmq:
   #  host: ${RABBIT_MQ_HOST:localhost}
   #  port: ${RABBIT_MQ_PORT:5672}
   #  user: ${RABBIT_MQ_USER:admin}
@@ -16,7 +16,7 @@ spring:
   #  password: ${MYSQL_PASSWORD:123456}
   #  database: ${MYSQL_DATABASE: ''}
   #
-  #redis:
+  #Redis:
   #  host: ${REDIS_HOST:localhost}
   #  port: ${REDIS_PORT:6379}
   #  password: ${REDIS_PASSWORD:123456}
