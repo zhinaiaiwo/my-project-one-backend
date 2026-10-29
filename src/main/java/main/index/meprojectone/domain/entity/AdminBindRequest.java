@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import java.time.LocalDateTime;
 import java.io.Serializable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,6 +24,7 @@ import main.index.meprojectone.enums.BindStatus;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("admin_bind_request")
+@Builder
 @Schema(name="AdminBindRequest对象", description="管理员绑定申请表")
 public class AdminBindRequest implements Serializable {
 

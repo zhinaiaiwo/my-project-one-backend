@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import java.time.LocalDateTime;
 import java.io.Serializable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,6 +24,7 @@ import main.index.meprojectone.enums.familyUserType;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("family_member")
+@Builder
 @Schema(name="FamilyMember对象", description="家庭成员表")
 public class FamilyMember implements Serializable {
 

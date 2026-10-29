@@ -2,11 +2,13 @@ package main.index.meprojectone.expception;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
+import lombok.extern.slf4j.Slf4j;
 import main.index.meprojectone.common.Result;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -29,5 +31,13 @@ public class GlobalExceptionHandler {
         e.printStackTrace();
         return Result.error(StringUtils.hasLength(e.getMessage()) ? e.getMessage() : "操作失败");
     }
+
+    @ExceptionHandler(BizException.class)
+    public Result handleBizException(BizException e) {
+        // 业务异常是预期内的，只记 warn，不打堆栈
+        log.warn("业务异常: {}", e.getMessage());
+        return Result.error(e.getMessage());
+    }
+
 
 }

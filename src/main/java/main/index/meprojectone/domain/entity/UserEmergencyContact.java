@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,6 +24,7 @@ import main.index.meprojectone.enums.EmergencyContact;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("user_emergency_contact")
+@Builder
 @Schema(name="UserEmergencyContact对象", description="应急联系人表（与用户一对一）")
 public class UserEmergencyContact implements Serializable {
 

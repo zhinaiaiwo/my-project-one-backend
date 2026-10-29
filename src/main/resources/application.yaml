@@ -62,8 +62,8 @@ spring:
   mail:
     host: ${SPRING_MAIL_HOST:smtp.163.com}
     password: ${SPRING_MAIL_PASS:SYtyVGEfejWbL73F}
-    psrt: ${SPRING_MAIL_PORT:465}
-    user: ${SPRING_MAIL_USER:spbttest@163.com}
+    port: ${SPRING_MAIL_PORT:465}
+    username: ${SPRING_MAIL_USER:spbttest@163.com}
     protocol: smtp
     default-encoding: UTF-8
     properties:

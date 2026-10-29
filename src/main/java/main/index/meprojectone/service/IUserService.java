@@ -20,5 +20,5 @@ public interface IUserService extends IService<User> {
 
     Result<Map<String, Integer>> userLogin(LoginDto loginDto);
 
-    Result<String> Register(RegisterDto registerDto);
+    Result<String> Register(RegisterDto registerDto) ;
 }

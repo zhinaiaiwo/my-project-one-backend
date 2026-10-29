@@ -7,8 +7,8 @@ import lombok.Getter;
 @Getter
 public enum userType {
 
-    USER(1, "User"),
-    ADMIN(2, "Admin");
+    USER(1, "user"),
+    ADMIN(2, "admin");
 
 
     @EnumValue

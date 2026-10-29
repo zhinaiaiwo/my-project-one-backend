@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import java.time.LocalDateTime;
 import java.io.Serializable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -23,6 +24,7 @@ import main.index.meprojectone.enums.MessageStatus;
 @EqualsAndHashCode(callSuper = false)
 @Accessors(chain = true)
 @TableName("health_suggestion")
+@Builder
 @Schema(name="HealthSuggestion对象", description="健康建议表（管理员 → 用户）")
 public class HealthSuggestion implements Serializable {
 
