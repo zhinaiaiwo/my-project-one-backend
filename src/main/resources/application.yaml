@@ -34,16 +34,16 @@ spring:
   #      write-dates-as-timestamps: false
 
   datasource:
-    url: JDBC:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:''}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:123456}
+    url: JDBC:mysql://${SPRING_MYSQL_HOST:localhost}:${SPRING_MYSQL_PORT:3306}/${SPRING_MYSQL_DATABASE}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${SPRING_MYSQL_USER:root}
+    password: ${SPRING_MYSQL_PASS:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:123456}
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      password: ${SPRING_REDIS_PASS:123456}
       database: 0
       timeout: 5000ms
       lettuce:
@@ -53,10 +53,11 @@ spring:
           min-idle: 0
 
   rabbitmq:
-    host: ${RABBIT_MQ_HOST:localhost}
-    port: ${RABBIT_MQ_PORT:5672}
-    username: ${RABBIT_MQ_USER:admin}
-    password: ${RABBIT_MQ_PASSWORD:123456}
+    host: ${SPRING_MQ_HOST:localhost}
+    port: ${SPRING_MQ_PORT:5672}
+    username: ${SPRING_MQ_USER:admin}
+    password: ${SPRING_MQ_PASS:123456}
+    virtual-host: ${SPRING_MQ_VIRTUAL_HOST:/}
 
 
   mail:
@@ -107,7 +108,7 @@ jwt-ps:
   u-acc-ps: 123789456
 
 # admin 密钥
-  a-re-ps: 0987654321
+  a-re-ps: 987654321
   a-acc-ps: 9887321654
 
   re-ttl: 604800000    # 一周
