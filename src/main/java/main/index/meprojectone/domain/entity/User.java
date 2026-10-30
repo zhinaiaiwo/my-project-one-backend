@@ -11,7 +11,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
-import main.index.meprojectone.enums.userType;
+import main.index.meprojectone.enums.UserType;
 
 /**
  * <p>
@@ -51,7 +51,7 @@ public class User implements Serializable {
     private String avatar;
 
     @Schema(description = "【技术】角色：1 普通用户 / 2 健康管理员（/login 与 /admin-login）")
-    private userType role;
+    private UserType role;
 
     @Schema(description = "【页面】性别：男 / 女（个人资料）")
     private String gender;

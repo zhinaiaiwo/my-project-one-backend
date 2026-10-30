@@ -10,6 +10,6 @@ public class LoginDto {
     private String password;
     private String userType;
     private String loginType;
-    private String validateCode;
+    private String verificationCode;
 
 }

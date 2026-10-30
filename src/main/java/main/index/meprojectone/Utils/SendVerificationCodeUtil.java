@@ -2,12 +2,14 @@ package main.index.meprojectone.Utils;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 
 import java.security.SecureRandom;
+import java.util.concurrent.TimeUnit;
 
 @Component
 @RequiredArgsConstructor
@@ -19,7 +21,7 @@ public class SendVerificationCodeUtil {
 
 //    @Autowired
     private final JavaMailSender mailSender;
-    private final StringRedisTemplate stringRedisTemplate;
+    private final RedisUtil redisUtil;
 
     public String VerificationCode() {
         SecureRandom random = new SecureRandom();
@@ -29,9 +31,11 @@ public class SendVerificationCodeUtil {
         return String.format("%06d", random.nextInt(1_000_000));
     }
 
-    public String SendVerificationCode(String email) {
+    public void SendVerificationCode(String email) {
 
         String code = VerificationCode();
+
+        redisUtil.set(email, code, 5L, TimeUnit.MINUTES);
 
         SimpleMailMessage message = new SimpleMailMessage();
 
@@ -42,6 +46,5 @@ public class SendVerificationCodeUtil {
 
         mailSender.send(message);
 
-        return code;
     }
 }

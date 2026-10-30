@@ -6,6 +6,7 @@ import com.alibaba.fastjson2.JSON;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.Utils.jwtUtil;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.expception.BizException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 

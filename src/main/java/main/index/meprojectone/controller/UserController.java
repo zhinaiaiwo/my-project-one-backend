@@ -26,8 +26,7 @@ public class UserController {
 
 
     @PostMapping("/login")
-    Result<Map<String, Integer>> UserLogin(@RequestBody LoginDto loginDto) {
-
+    Result<Map<String, Long>> UserLogin(@RequestBody LoginDto loginDto) {
         return userService.userLogin(loginDto);
     }
 
