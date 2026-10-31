@@ -37,6 +37,8 @@ public class SendVerificationServiceImpl extends ServiceImpl<UserMapper, User> i
     @Override
     public Result<String> GetRegisterVerificationCode(String email) {
 
+        if (email == null || email.isEmpty()) throw new BizException("请输入邮箱");
+
         if (baseMapper.exists(new LambdaQueryWrapper<User>().eq(User::getEmail, email))) {
             throw new BizException("用户已存在");
         }

@@ -18,7 +18,7 @@ import java.util.Map;
  */
 public interface IUserService extends IService<User> {
 
-    Result<Map<String, Long>> userLogin(LoginDto loginDto);
+    Result<Map<String, Object>> userLogin(LoginDto loginDto);
 
     Result<String> Register(RegisterDto registerDto) ;
 }
