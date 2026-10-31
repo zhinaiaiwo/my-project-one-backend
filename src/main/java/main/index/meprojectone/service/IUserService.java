@@ -2,8 +2,8 @@ package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
-import main.index.meprojectone.domain.DTO.LoginDto;
-import main.index.meprojectone.domain.DTO.RegisterDto;
+import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.User;
 
 import java.util.Map;

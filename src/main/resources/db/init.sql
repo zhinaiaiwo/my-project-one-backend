@@ -180,7 +180,7 @@ CREATE TABLE IF NOT EXISTS `health_data` (
     `user_id`             BIGINT UNSIGNED NOT NULL                COMMENT '【页面】被记录人用户 ID（表单“姓名”选中的家庭成员）',
     `recorder_id`         BIGINT UNSIGNED NOT NULL                COMMENT '【页面】来源/录入人（前端 Source = 当前登录用户 ID）',
     `record_time`         DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '【页面】记录时间（RecordTime、列表“记录时间”、趋势图横轴）',
-    `height`              DECIMAL(4, 2)   DEFAULT NULL            COMMENT '【页面】身高 m（Height）',
+    `height`              INT   DEFAULT NULL            COMMENT '【页面】身高 cm（Height）',
     `weight`              DECIMAL(5, 2)   DEFAULT NULL            COMMENT '【页面】体重 kg（Weight）',
     `bmi`                 DECIMAL(4, 2)   DEFAULT NULL            COMMENT '【页面】BMI（前端 toFixed(2) 计算后提交）',
     `diastolic_pressure`  SMALLINT UNSIGNED DEFAULT NULL          COMMENT '【页面】舒张压 mmHg（DiastolicPressure）',

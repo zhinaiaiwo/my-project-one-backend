@@ -1,4 +1,4 @@
-package main.index.meprojectone.domain.DTO;
+package main.index.meprojectone.domain.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;

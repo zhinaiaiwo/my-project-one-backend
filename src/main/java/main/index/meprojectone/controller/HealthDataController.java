@@ -1,9 +1,14 @@
 package main.index.meprojectone.controller;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import lombok.RequiredArgsConstructor;
+import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.HealthDataDto;
+import main.index.meprojectone.domain.vo.HealthDataVo;
+import main.index.meprojectone.service.IHealthDataService;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 /**
  * <p>
@@ -14,7 +19,19 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2026-10-22
  */
 @RestController
-@RequestMapping("/health-data")
+@RequestMapping("/health")
+@RequiredArgsConstructor
 public class HealthDataController {
 
+    private final IHealthDataService iHealthDataService;
+
+    @PostMapping("/submit")
+    public Result<String> healthData(@RequestBody HealthDataDto healthDataDto) {
+        return iHealthDataService.inset(healthDataDto);
+    }
+
+    @GetMapping("/getHealthData")
+    public Result<List<HealthDataVo>> getHealthData(@RequestParam("userId") Long userId){
+        return iHealthDataService.getHealthDatas(userId);
+    }
 }

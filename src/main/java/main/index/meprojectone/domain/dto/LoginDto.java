@@ -1,4 +1,4 @@
-package main.index.meprojectone.domain.DTO;
+package main.index.meprojectone.domain.dto;
 
 
 import lombok.Data;
