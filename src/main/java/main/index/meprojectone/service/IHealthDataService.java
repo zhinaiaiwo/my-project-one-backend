@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.HealthDataDto;
 import main.index.meprojectone.domain.entity.HealthData;
+import main.index.meprojectone.domain.vo.HealthDataTabelVo;
 import main.index.meprojectone.domain.vo.HealthDataVo;
 
 import java.util.List;
@@ -21,4 +22,6 @@ public interface IHealthDataService extends IService<HealthData> {
     Result<String> inset(HealthDataDto healthDataDto);
 
     Result<List<HealthDataVo>> getHealthDatas(Long userId);
+
+    Result<List<HealthDataTabelVo>> getHealthDataMonthList(Long userId);
 }

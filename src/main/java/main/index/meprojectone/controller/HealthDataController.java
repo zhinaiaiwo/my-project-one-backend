@@ -4,6 +4,8 @@ package main.index.meprojectone.controller;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.HealthDataDto;
+import main.index.meprojectone.domain.entity.HealthData;
+import main.index.meprojectone.domain.vo.HealthDataTabelVo;
 import main.index.meprojectone.domain.vo.HealthDataVo;
 import main.index.meprojectone.service.IHealthDataService;
 import org.springframework.web.bind.annotation.*;
@@ -25,13 +27,33 @@ public class HealthDataController {
 
     private final IHealthDataService iHealthDataService;
 
+    /**
+     * 插入身体信息
+     * @param healthDataDto
+     * @return
+     */
     @PostMapping("/submit")
     public Result<String> healthData(@RequestBody HealthDataDto healthDataDto) {
         return iHealthDataService.inset(healthDataDto);
     }
 
+    /**
+     * 获取对应人的身体信息
+     * @param userId
+     * @return
+     */
     @GetMapping("/getHealthData")
     public Result<List<HealthDataVo>> getHealthData(@RequestParam("userId") Long userId){
         return iHealthDataService.getHealthDatas(userId);
+    }
+
+    /**
+     * 获取则线图的信息
+     * @param userId
+     * @return
+     */
+    @GetMapping("/getHealthDataMonth")
+    public Result<List<HealthDataTabelVo>> getHealthDataMonth(@RequestParam("userId") Long userId){
+        return iHealthDataService.getHealthDataMonthList(userId);
     }
 }

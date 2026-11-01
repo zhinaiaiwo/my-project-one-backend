@@ -2,7 +2,9 @@ package main.index.meprojectone.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import io.micrometer.common.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import main.index.meprojectone.Mapper.AdminInviteMapper;
@@ -13,6 +15,7 @@ import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.AdminInvite;
 import main.index.meprojectone.domain.entity.User;
 import main.index.meprojectone.Mapper.UserMapper;
+import main.index.meprojectone.domain.vo.AdminListVo;
 import main.index.meprojectone.enums.UserType;
 import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IUserService;
@@ -21,9 +24,11 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -45,6 +50,41 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     private final PasswordEncoder passwordEncoder;
     private final RedisUtil redisUtil;
 
+
+    @Override
+    public Result<List<AdminListVo>> getAdminListByName(String name) {
+        List<User> users = baseMapper.selectList(new LambdaQueryWrapper<User>().eq(User::getRole, 2).like(StringUtils.isNotBlank(name), User::getUsername, name));
+
+        List<AdminListVo> adminListVos = users.stream().map(o -> {
+            return AdminListVo.builder()
+                    .avatar(o.getAvatar())
+                    .id(o.getId())
+                    .name(o.getUsername())
+                    .phone(o.getPhone())
+                    .build();
+        }).toList();
+
+
+        return Result.success(adminListVos);
+    }
+
+    @Override
+    public Result<List<AdminListVo>> getAdminList() {
+
+        List<User> users = baseMapper.selectList(new LambdaQueryWrapper<User>().eq(User::getRole, 2));
+
+        List<AdminListVo> adminListVos = users.stream().map(o -> {
+            return AdminListVo.builder()
+                    .avatar(o.getAvatar())
+                    .id(o.getId())
+                    .name(o.getUsername())
+                    .phone(o.getPhone())
+                    .build();
+        }).toList();
+
+
+        return Result.success(adminListVos);
+    }
 
     @Override
     public Result<String> Register(RegisterDto registerDto) {
@@ -118,11 +158,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
 
         // todo 后续需要再成功的地方添加访问用的 token,需要根据 UserType生成对应的token
 
+        Map<String, Object> userInfo = new HashMap<>();
+
         if (Objects.equals(loginDto.getLoginType(), "password")) {
             if (passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
-                Map<String, Object> userInfo = new HashMap<>();
                 userInfo.put("id", user.getId());
                 userInfo.put("type", loginDto.getUserType());
+                if (Objects.equals(loginDto.getUserType(), "admin")){
+                    userInfo.put("Avatar", user.getAvatar());
+                }
                 return Result.success(userInfo);
             } else {
                 throw new BizException("用户名或密码错误");
@@ -131,9 +175,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
 
         if (Objects.equals(loginDto.getLoginType(), "verificationCode")) {
             if (Objects.equals(redisUtil.get(loginDto.getEmail()), loginDto.getVerificationCode())) {
-                Map<String, Object> userInfo = new HashMap<>();
                 userInfo.put("id", user.getId());
                 userInfo.put("type", loginDto.getUserType());
+                if (Objects.equals(loginDto.getUserType(), "admin")){
+                    userInfo.put("Avatar", user.getAvatar());
+                }
                 return Result.success(userInfo);
             } else {
                 throw new BizException("验证码不正确");

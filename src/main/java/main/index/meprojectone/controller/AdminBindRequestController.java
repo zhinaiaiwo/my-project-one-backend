@@ -1,9 +1,11 @@
 package main.index.meprojectone.controller;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
+import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.vo.AdminAndStatusVo;
+import main.index.meprojectone.service.IAdminBindRequestService;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -14,7 +16,19 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 2026-10-22
  */
 @RestController
-@RequestMapping("/admin-bind-request")
+@RequiredArgsConstructor
+@RequestMapping("/admin-bind")
 public class AdminBindRequestController {
 
+    private final IAdminBindRequestService iAdminBindRequestService;
+
+    @PostMapping("/commitAdminId")
+    public Result<String> commitAdminId(@RequestBody Long id, Long userId){
+        return iAdminBindRequestService.bind(id, userId);
+    }
+
+    @GetMapping("/getAdminAndStatus")
+    public Result<AdminAndStatusVo> getAdminAndStatus(@RequestParam("id") Long id){
+        return iAdminBindRequestService.getAdminAndStatus(id);
+    }
 }

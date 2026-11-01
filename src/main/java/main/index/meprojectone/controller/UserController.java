@@ -4,9 +4,11 @@ import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
+import main.index.meprojectone.domain.vo.AdminListVo;
 import main.index.meprojectone.service.IUserService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -44,5 +46,19 @@ public class UserController {
 
 
         return userService.Register(registerDto);
+    }
+
+    /**
+     * 获取管理员列表
+     * @return  管理员的基本信息
+     */
+    @GetMapping("/getAdminList")
+    public Result<List<AdminListVo>> getAdminList() {
+        return userService.getAdminList();
+    }
+
+    @GetMapping("/getAdminListByName")
+    public Result<List<AdminListVo>> getAdminListByName(@RequestParam("name") String name) {
+        return userService.getAdminListByName(name);
     }
 }

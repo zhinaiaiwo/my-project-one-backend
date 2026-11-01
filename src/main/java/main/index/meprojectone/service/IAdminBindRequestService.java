@@ -1,7 +1,9 @@
 package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
+import main.index.meprojectone.domain.vo.AdminAndStatusVo;
 
 /**
  * <p>
@@ -13,4 +15,7 @@ import main.index.meprojectone.domain.entity.AdminBindRequest;
  */
 public interface IAdminBindRequestService extends IService<AdminBindRequest> {
 
+    Result<String> bind(Long id, Long userId);
+
+    Result<AdminAndStatusVo> getAdminAndStatus(Long id);
 }

@@ -5,7 +5,9 @@ import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.User;
+import main.index.meprojectone.domain.vo.AdminListVo;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -21,4 +23,8 @@ public interface IUserService extends IService<User> {
     Result<Map<String, Object>> userLogin(LoginDto loginDto);
 
     Result<String> Register(RegisterDto registerDto) ;
+
+    Result<List<AdminListVo>> getAdminList();
+
+    Result<List<AdminListVo>> getAdminListByName(String name);
 }
