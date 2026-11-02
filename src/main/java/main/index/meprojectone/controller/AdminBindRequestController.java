@@ -3,6 +3,7 @@ package main.index.meprojectone.controller;
 
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
 import main.index.meprojectone.service.IAdminBindRequestService;
 import org.springframework.web.bind.annotation.*;
@@ -23,12 +24,18 @@ public class AdminBindRequestController {
     private final IAdminBindRequestService iAdminBindRequestService;
 
     @PostMapping("/commitAdminId")
-    public Result<String> commitAdminId(@RequestBody Long id, Long userId){
-        return iAdminBindRequestService.bind(id, userId);
+    public Result<String> commitAdminId(@RequestBody AdminBindIdDto adminBindIdDto){
+        return iAdminBindRequestService.bind(adminBindIdDto);
     }
 
     @GetMapping("/getAdminAndStatus")
     public Result<AdminAndStatusVo> getAdminAndStatus(@RequestParam("id") Long id){
         return iAdminBindRequestService.getAdminAndStatus(id);
+    }
+
+    @PostMapping("/cancelBindAdmin")
+    public Result<String> cancelBindAdmin(@RequestParam Long userId) {
+        return iAdminBindRequestService.cancelBindAdminStatus(userId);
+//        return Result.success(String.valueOf(userId));
     }
 }

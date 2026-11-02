@@ -1,11 +1,13 @@
 package main.index.meprojectone.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.Mapper.UserMapper;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
 import main.index.meprojectone.Mapper.AdminBindRequestMapper;
 import main.index.meprojectone.domain.entity.User;
@@ -33,6 +35,26 @@ public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMap
     private final UserMapper userMapper;
 
     @Override
+    public Result<String> cancelBindAdminStatus(Long userId) {
+
+        Page<AdminBindRequest> page = Page.of(1, 1);
+        List<AdminBindRequest> adminBindRequests = baseMapper.selectPage(page, new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getUserId, userId).orderByDesc(AdminBindRequest::getId)).getRecords();
+
+        if (!(adminBindRequests.isEmpty())) {
+            AdminBindRequest adminBindRequest = adminBindRequests.getFirst();
+
+            int updated = baseMapper.update(new LambdaUpdateWrapper<AdminBindRequest>().eq(AdminBindRequest::getId, adminBindRequest.getId()).set(AdminBindRequest::getStatus, BindStatus.LIFTED));
+
+            if (updated == 1 ){
+                return Result.success("取消成功");
+            }
+
+        }
+
+        throw new BizException("操作失败，请稍后重试");
+    }
+
+    @Override
     public Result<AdminAndStatusVo> getAdminAndStatus(Long id) {
 
         Page<AdminBindRequest> page = Page.of(1, 1);
@@ -49,7 +71,7 @@ public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMap
                     .avatar(admin.getAvatar())
                     .phone(admin.getPhone())
                     .mail(admin.getEmail())
-                    .review(adminBindRequest.getStatus()).build();
+                    .review(BindStatus.valueOf(String.valueOf(adminBindRequest.getStatus()))).build();
 
             return Result.success(adminAndStatusVo);
         }else {
@@ -58,12 +80,12 @@ public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMap
     }
 
     @Override
-    public Result<String> bind(Long id, Long userId) {
+    public Result<String> bind(AdminBindIdDto adminBindIdDto) {
         // todo 用户Id后续存放在线程，后续修改，现临时借用数字，1
         try {
             AdminBindRequest bindRequest = AdminBindRequest.builder()
-                    .adminId(id)
-                    .userId(userId)
+                    .adminId(adminBindIdDto.getAdminId())
+                    .userId(adminBindIdDto.getUserId())
                     .status(BindStatus.WAITING)
                     .applyTime(LocalDateTime.now())
                     .build();

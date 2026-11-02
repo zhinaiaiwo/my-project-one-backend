@@ -40,7 +40,7 @@ public class AdminBindRequest implements Serializable {
     @Schema(description = "【页面】目标健康管理员用户 ID")
     private Long adminId;
 
-    @Schema(description = "【页面】状态：-1 待审批 / 0 已拒绝 / 1 已同意 / 2 已解除")
+    @Schema(description = "【页面】状态：-1 待审批 / 0 已拒绝 / 1 已同意 / 2 已取消")
     private BindStatus status;
 
     @Schema(description = "【页面】申请时间")
