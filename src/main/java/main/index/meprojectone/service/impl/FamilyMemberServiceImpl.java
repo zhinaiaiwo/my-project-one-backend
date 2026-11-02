@@ -1,8 +1,10 @@
 package main.index.meprojectone.service.impl;
 
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.FamilyMember;
 import main.index.meprojectone.Mapper.FamilyMemberMapper;
+import main.index.meprojectone.domain.vo.FamilyUserVo;
 import main.index.meprojectone.service.IFamilyMemberService;
 import org.springframework.stereotype.Service;
 
@@ -17,4 +19,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class FamilyMemberServiceImpl extends ServiceImpl<FamilyMemberMapper, FamilyMember> implements IFamilyMemberService {
 
+    @Override
+    public Result<FamilyUserVo> getFamilyUsers(Long userId) {
+        // todo 还没写
+        return null;
+    }
 }

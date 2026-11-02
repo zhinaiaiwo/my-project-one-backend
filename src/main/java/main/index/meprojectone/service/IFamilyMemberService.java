@@ -1,7 +1,9 @@
 package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.FamilyMember;
+import main.index.meprojectone.domain.vo.FamilyUserVo;
 
 /**
  * <p>
@@ -13,4 +15,5 @@ import main.index.meprojectone.domain.entity.FamilyMember;
  */
 public interface IFamilyMemberService extends IService<FamilyMember> {
 
+    Result<FamilyUserVo> getFamilyUsers(Long userId);
 }
