@@ -3,7 +3,7 @@ package main.index.meprojectone.domain.vo;
 
 import lombok.Builder;
 import lombok.Data;
-import main.index.meprojectone.enums.familyUserType;
+import main.index.meprojectone.enums.FamilyUserType;
 
 import java.time.LocalDateTime;
 
@@ -16,7 +16,7 @@ public class FamilyUserVo {
 
     private Long id;
     private String name;
-    private familyUserType type;
+    private FamilyUserType type;
     private LocalDateTime joinTime;
     private Long inviter;
 }

@@ -23,6 +23,19 @@ public class SendVerificationCodeUtil {
     private final JavaMailSender mailSender;
     private final RedisUtil redisUtil;
 
+    private static final SecureRandom RANDOM = new SecureRandom();
+    // 大写字母 + 数字
+    private static final String CHAR_POOL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+
+    public String verificationFamilyCode() {
+        StringBuilder sb = new StringBuilder(6);
+        for (int i = 0; i < 6; i++) {
+            sb.append(CHAR_POOL.charAt(RANDOM.nextInt(CHAR_POOL.length())));
+        }
+        return sb.toString();
+    }
+
     public String VerificationCode() {
         SecureRandom random = new SecureRandom();
         // 严格 6 位数

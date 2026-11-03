@@ -1,9 +1,11 @@
 package main.index.meprojectone.controller;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
+import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.CreateFamilyDto;
+import main.index.meprojectone.service.IFamilyGroupService;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -15,6 +17,15 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/family-group")
+@RequiredArgsConstructor
 public class FamilyGroupController {
+
+    private final IFamilyGroupService iFamilyGroupService;
+
+
+    @PutMapping("/create-family")
+    public Result<String> createFamily(@RequestBody CreateFamilyDto createFamilyDto) {
+        return iFamilyGroupService.create(createFamilyDto);
+    }
 
 }

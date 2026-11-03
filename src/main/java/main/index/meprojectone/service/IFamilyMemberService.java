@@ -5,6 +5,8 @@ import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.FamilyMember;
 import main.index.meprojectone.domain.vo.FamilyUserVo;
 
+import java.util.List;
+
 /**
  * <p>
  * 家庭成员表 服务类
@@ -15,5 +17,7 @@ import main.index.meprojectone.domain.vo.FamilyUserVo;
  */
 public interface IFamilyMemberService extends IService<FamilyMember> {
 
-    Result<FamilyUserVo> getFamilyUsers(Long userId);
+    Result<List<FamilyUserVo>> getFamilyUsers(Long userId);
+
+    Result<String> joinFamilyCode(String code);
 }

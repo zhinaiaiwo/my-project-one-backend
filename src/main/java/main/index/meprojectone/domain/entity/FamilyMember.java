@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
-import main.index.meprojectone.enums.familyUserType;
+import main.index.meprojectone.enums.FamilyUserType;
 
 /**
  * <p>
@@ -41,7 +41,7 @@ public class FamilyMember implements Serializable {
     private Long userId;
 
     @Schema(description = "【页面】成员类型：0 创建人 / 1 监护人 / 2 被监护人（family[].type）")
-    private familyUserType memberType;
+    private FamilyUserType memberType;
 
     @Schema(description = "【页面】邀请人用户 ID（family[].Inviter，创建人为 NULL）")
     private Long inviterId;

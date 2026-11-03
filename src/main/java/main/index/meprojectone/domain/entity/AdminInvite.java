@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
-import main.index.meprojectone.enums.inviteCodeStatus;
+import main.index.meprojectone.enums.InviteCodeStatus;
 
 /**
  * <p>
@@ -44,7 +44,7 @@ public class AdminInvite implements Serializable {
     private Long inviteeId;
 
     @Schema(description = "【页面】状态：-1 待使用 / 0 已过期 / 1 已使用（页面 InvitationCodeStatus）")
-    private inviteCodeStatus status;
+    private InviteCodeStatus status;
 
     @Schema(description = "【页面】过期时间（表格“过期时间”列）")
     private LocalDateTime expireTime;

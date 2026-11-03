@@ -5,11 +5,9 @@ import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.vo.FamilyUserVo;
 import main.index.meprojectone.service.IFamilyMemberService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 /**
  * <p>
@@ -27,8 +25,13 @@ public class FamilyMemberController {
     private final IFamilyMemberService iFamilyMemberService;
 
     @GetMapping("/getFamilyUsersByUserId")
-    public Result<FamilyUserVo> getFamilyUsersByUserId(@RequestParam("userId") Long userId){
+    public Result<List<FamilyUserVo>> getFamilyUsersByUserId(@RequestParam("userId") Long userId){
         return iFamilyMemberService.getFamilyUsers(userId);
+    }
+
+    @PutMapping("/join-family-by-code")
+    public Result<String> joinFamilyCode(@RequestParam("code") String code) {
+        return iFamilyMemberService.joinFamilyCode(code);
     }
 
 }
