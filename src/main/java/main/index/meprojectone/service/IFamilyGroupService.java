@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.CreateFamilyDto;
 import main.index.meprojectone.domain.entity.FamilyGroup;
+import main.index.meprojectone.domain.vo.MyFamilyDataVo;
 
 /**
  * <p>
@@ -15,5 +16,9 @@ import main.index.meprojectone.domain.entity.FamilyGroup;
  */
 public interface IFamilyGroupService extends IService<FamilyGroup> {
 
-    Result<String> create(CreateFamilyDto createFamilyDto);
+    Result<MyFamilyDataVo> create(CreateFamilyDto createFamilyDto);
+
+    Result<String> getNewInvitationCode(Long userId);
+
+    Result<String> getOldInvitationCode(Long userId);
 }

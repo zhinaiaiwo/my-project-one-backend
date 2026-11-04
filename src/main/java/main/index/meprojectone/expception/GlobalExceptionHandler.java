@@ -51,6 +51,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler
     public Result isMissingServletRequestParameterException(MissingServletRequestParameterException e) {
         String s = e.getMessage().split("'")[1];
+        log.error("e = ", e);
         log.error("缺少参数：{}", s);
         return Result.error("缺少参数：" + s);
     }

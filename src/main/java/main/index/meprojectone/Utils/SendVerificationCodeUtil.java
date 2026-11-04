@@ -30,7 +30,7 @@ public class SendVerificationCodeUtil {
 
     public String verificationFamilyCode() {
         StringBuilder sb = new StringBuilder(6);
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 8; i++) {
             sb.append(CHAR_POOL.charAt(RANDOM.nextInt(CHAR_POOL.length())));
         }
         return sb.toString();
