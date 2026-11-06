@@ -1,8 +1,12 @@
 package main.index.meprojectone;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import main.index.meprojectone.Mapper.UserEmergencyContactMapper;
 import main.index.meprojectone.Utils.SendVerificationCodeUtil;
 import main.index.meprojectone.Utils.jwtUtil;
+import main.index.meprojectone.common.Emergency;
 import main.index.meprojectone.common.jwtValue;
+import main.index.meprojectone.domain.entity.UserEmergencyContact;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +17,9 @@ class MeProjectOneApplicationTests {
 
     @Autowired
     private SendVerificationCodeUtil sendVerificationCodeUtil;
+
+    @Autowired
+    private UserEmergencyContactMapper userEmergencyContactMapper;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -57,5 +64,15 @@ class MeProjectOneApplicationTests {
     void Test7(){
         System.out.println(passwordEncoder.matches("123456", "$2a$10$pG7T21VdWnnj0lH8wDCVI.ub4DE2wdFsVWQFFtz4VIiqQW5adJ5pO"));
         System.out.println(passwordEncoder.matches("$2a$10$pG7T21VdWnnj0lH8wDCVI.ub4DE2wdFsVWQFFtz4VIiqQW5adJ5pO", "123456"));
+    }
+
+    @Test
+    void Test8() {
+
+
+        UserEmergencyContact userEmergencyContact = userEmergencyContactMapper.selectOne(new LambdaQueryWrapper<UserEmergencyContact>().eq(UserEmergencyContact::getUserId, 1));
+
+        System.out.println(userEmergencyContact.getUserId());
+
     }
 }

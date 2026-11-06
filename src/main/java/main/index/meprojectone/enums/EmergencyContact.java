@@ -15,7 +15,8 @@ public enum EmergencyContact {
     SOM(3, "儿子"),
     DAUGHTER(4, "女儿"),
     SIBLINGS(5, "兄弟姐妹"),
-    FRIEND(6, "朋友");
+    FRIEND(6, "朋友"),
+    OTHER(7, "其他");
 
     @EnumValue
     private final Integer value;

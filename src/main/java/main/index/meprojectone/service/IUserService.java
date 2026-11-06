@@ -3,9 +3,11 @@ package main.index.meprojectone.service;
 import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.User;
 import main.index.meprojectone.domain.vo.AdminListVo;
+import main.index.meprojectone.domain.vo.ProFileVo;
 
 import java.util.List;
 import java.util.Map;
@@ -27,4 +29,8 @@ public interface IUserService extends IService<User> {
     Result<List<AdminListVo>> getAdminList();
 
     Result<List<AdminListVo>> getAdminListByName(String name);
+
+    Result<ProFileVo> getUserProFile(Long userId);
+
+    Result<ProFileVo> updateUser(ProFileDto proFileDto);
 }

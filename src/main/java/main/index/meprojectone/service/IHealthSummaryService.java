@@ -1,7 +1,12 @@
 package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.HealthSummary;
+import main.index.meprojectone.domain.vo.MsgListVo;
+import main.index.meprojectone.domain.vo.MsgVo;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +18,7 @@ import main.index.meprojectone.domain.entity.HealthSummary;
  */
 public interface IHealthSummaryService extends IService<HealthSummary> {
 
+    Result<List<MsgVo>> getMsgList(Long userId);
+
+    Result<MsgVo> getMsgDetails(Long msgId);
 }

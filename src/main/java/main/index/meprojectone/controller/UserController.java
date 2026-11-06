@@ -3,8 +3,10 @@ package main.index.meprojectone.controller;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.vo.AdminListVo;
+import main.index.meprojectone.domain.vo.ProFileVo;
 import main.index.meprojectone.service.IUserService;
 import org.springframework.web.bind.annotation.*;
 
@@ -61,4 +63,18 @@ public class UserController {
     public Result<List<AdminListVo>> getAdminListByName(@RequestParam("name") String name) {
         return userService.getAdminListByName(name);
     }
+
+    @GetMapping("/getUserProFile")
+    public Result<ProFileVo> getUpdateUser(@RequestParam("userId") Long userId){
+        return userService.getUserProFile(userId);
+    }
+
+
+    @PostMapping("/updateUsers")
+    public Result<ProFileVo> updateUsers(@RequestBody ProFileDto proFileDto){
+        // todo 接收有问题
+        return userService.updateUser(proFileDto);
+    }
+
+    // todo 密码更新还没写
 }

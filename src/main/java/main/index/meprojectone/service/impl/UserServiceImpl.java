@@ -8,14 +8,19 @@ import io.micrometer.common.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import main.index.meprojectone.Mapper.AdminInviteMapper;
+import main.index.meprojectone.Mapper.UserEmergencyContactMapper;
 import main.index.meprojectone.Utils.RedisUtil;
+import main.index.meprojectone.common.Emergency;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.AdminInvite;
 import main.index.meprojectone.domain.entity.User;
 import main.index.meprojectone.Mapper.UserMapper;
+import main.index.meprojectone.domain.entity.UserEmergencyContact;
 import main.index.meprojectone.domain.vo.AdminListVo;
+import main.index.meprojectone.domain.vo.ProFileVo;
 import main.index.meprojectone.enums.UserType;
 import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IUserService;
@@ -47,9 +52,61 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     // 预编译，避免每次调用都重新编译正则
     private static final Pattern PASSWORD_PATTERN = Pattern.compile("^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{8,16}$");
     private final AdminInviteMapper adminInviteMapper;
+    private final UserEmergencyContactMapper userEmergencyContactMapper;
     private final PasswordEncoder passwordEncoder;
     private final RedisUtil redisUtil;
 
+
+    @Override
+    public Result<ProFileVo> getUserProFile(Long userId) {
+
+        User user = baseMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getId, userId));
+        UserEmergencyContact userEmergencyContact = userEmergencyContactMapper.selectOne(new LambdaQueryWrapper<UserEmergencyContact>().eq(UserEmergencyContact::getUserId, userId));
+
+        ProFileVo proFileVo = ProFileVo.builder().id(user.getId()).name(user.getUsername()).mail(user.getEmail()).gender(user.getGender()).age(user.getAge()).phone(user.getPhone()).dateOfBirth(user.getBirthDate()).build();
+
+        if (!(userEmergencyContact == null)) {
+            Emergency emergency = Emergency.builder().name(userEmergencyContact.getName()).relationship(userEmergencyContact.getRelationship()).phone(userEmergencyContact.getPhone()).mail(userEmergencyContact.getEmail()).build();
+            proFileVo.setEmergency(emergency);
+        }
+
+        return Result.success(proFileVo);
+    }
+
+    @Override
+    public Result<ProFileVo> updateUser(ProFileDto proFileDto) {
+
+        // todo 提交更改后的信息
+        // 1. 需要验证里面的应急联系人有无更改，或为空，
+        // 2. 更新里面的信息
+        // 3. 调用上面的 获取个人信息的方法
+
+        User user = User.builder().id(proFileDto.getId()).username(proFileDto.getName()).email(proFileDto.getMail()).phone(proFileDto.getPhone()).gender(proFileDto.getGender()).birthDate(proFileDto.getDateOfBirth()).age(proFileDto.getAge()).updateTime(LocalDateTime.now()).build();
+
+        baseMapper.updateById(user);
+
+        ProFileVo data;
+        Emergency emergency = proFileDto.getEmergency();
+        if (emergency.getName().isEmpty() || (emergency.getMail().isEmpty() && emergency.getPhone().isEmpty())){
+            data = getUserProFile(proFileDto.getId()).getData();
+            // 不调用更新 Emergency 表
+            return Result.success(data);
+        }
+
+        if (userEmergencyContactMapper.exists(new LambdaQueryWrapper<UserEmergencyContact>().eq(UserEmergencyContact::getUserId, proFileDto.getId()))) {
+            Long id = userEmergencyContactMapper.selectOne(new LambdaQueryWrapper<UserEmergencyContact>().eq(UserEmergencyContact::getUserId, proFileDto.getId())).getId();
+            UserEmergencyContact userEmergencyContact = UserEmergencyContact.builder().id(id).userId(proFileDto.getId()).name(proFileDto.getEmergency().getName()).relationship(proFileDto.getEmergency().getRelationship()).phone(proFileDto.getEmergency().getPhone()).email(proFileDto.getEmergency().getMail()).build();
+            userEmergencyContactMapper.updateById(userEmergencyContact);
+        }else {
+            UserEmergencyContact userEmergencyContact = UserEmergencyContact.builder().userId(proFileDto.getId()).name(proFileDto.getEmergency().getName()).relationship(proFileDto.getEmergency().getRelationship()).phone(proFileDto.getEmergency().getPhone()).email(proFileDto.getEmergency().getMail()).build();
+            userEmergencyContactMapper.insert(userEmergencyContact);
+
+        }
+
+       data = getUserProFile(proFileDto.getId()).getData();
+
+        return Result.success(data);
+    }
 
     @Override
     public Result<List<AdminListVo>> getAdminListByName(String name) {
