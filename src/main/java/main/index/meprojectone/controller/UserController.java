@@ -3,6 +3,7 @@ package main.index.meprojectone.controller;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.PasswordDto;
 import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.vo.AdminListVo;
@@ -72,9 +73,11 @@ public class UserController {
 
     @PostMapping("/updateUsers")
     public Result<ProFileVo> updateUsers(@RequestBody ProFileDto proFileDto){
-        // todo 接收有问题
         return userService.updateUser(proFileDto);
     }
 
-    // todo 密码更新还没写
+    @PostMapping("/updatePassword")
+    public Result<String> updatePassword(@RequestParam("userId") Long userId, @RequestBody PasswordDto passwordDto){
+        return userService.updatePassword(userId, passwordDto);
+    }
 }

@@ -13,6 +13,7 @@ import main.index.meprojectone.Utils.RedisUtil;
 import main.index.meprojectone.common.Emergency;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.PasswordDto;
 import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.AdminInvite;
@@ -56,6 +57,34 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     private final PasswordEncoder passwordEncoder;
     private final RedisUtil redisUtil;
 
+
+    @Override
+    public Result<String> updatePassword(Long userId, PasswordDto passwordDto) {
+
+        if (passwordDto.getNewPassword() == null || !PASSWORD_PATTERN.matcher(passwordDto.getNewPassword()).matches()) {
+            throw new BizException("密码必须为8~16位，且同时包含字母和数字");
+//            return Result.error(500, "密码必须为8~16位，且同时包含字母和数字");
+        }
+
+        if (!(Objects.equals(passwordDto.getNewPassword(), passwordDto.getRePassword()))) {
+            throw new BizException("两次密码不一致");
+        }
+
+        String password = baseMapper.selectById(userId).getPassword();
+
+        if (!(passwordEncoder.matches(passwordDto.getOldPassword(), password))) {
+            throw new BizException("旧密码不正确");
+        }
+
+        if (Objects.equals(passwordDto.getOldPassword(), passwordDto.getNewPassword())){
+            throw new BizException("新密码与旧密码相同");
+        }
+
+        User user = User.builder().id(userId).password(passwordEncoder.encode(passwordDto.getNewPassword())).build();
+        baseMapper.updateById(user);
+
+        return Result.success("密码修改成功");
+    }
 
     @Override
     public Result<ProFileVo> getUserProFile(Long userId) {

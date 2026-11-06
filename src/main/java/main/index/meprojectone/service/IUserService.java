@@ -3,6 +3,7 @@ package main.index.meprojectone.service;
 import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.LoginDto;
+import main.index.meprojectone.domain.dto.PasswordDto;
 import main.index.meprojectone.domain.dto.ProFileDto;
 import main.index.meprojectone.domain.dto.RegisterDto;
 import main.index.meprojectone.domain.entity.User;
@@ -33,4 +34,6 @@ public interface IUserService extends IService<User> {
     Result<ProFileVo> getUserProFile(Long userId);
 
     Result<ProFileVo> updateUser(ProFileDto proFileDto);
+
+    Result<String> updatePassword(Long userId, PasswordDto passwordDto);
 }
