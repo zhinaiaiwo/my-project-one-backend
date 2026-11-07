@@ -3,10 +3,17 @@ package main.index.meprojectone.controller;
 
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.Admin.BindStatusConditionDto;
+import main.index.meprojectone.domain.dto.Admin.GetUserSDto;
 import main.index.meprojectone.domain.dto.AdminBindIdDto;
+import main.index.meprojectone.domain.vo.Admin.BindStatusVo;
+import main.index.meprojectone.domain.vo.Admin.UserVo;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
+import main.index.meprojectone.enums.BindStatus;
 import main.index.meprojectone.service.IAdminBindRequestService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * <p>
@@ -37,5 +44,17 @@ public class AdminBindRequestController {
     public Result<String> cancelBindAdmin(@RequestParam Long userId) {
         return iAdminBindRequestService.cancelBindAdminStatus(userId);
 //        return Result.success(String.valueOf(userId));
+    }
+
+
+    @PostMapping("/getBindUsers")
+    public Result<List<BindStatusVo>> getUserBind(@RequestBody BindStatusConditionDto bindStatusConditionDto, @RequestParam("adminId") Long adminId){
+        return iAdminBindRequestService.getUserStatus(bindStatusConditionDto, adminId);
+    }
+
+
+    @PostMapping("/getUserS")
+    public Result<List<UserVo>> getUserS(@RequestBody GetUserSDto getUserSDto, @RequestParam("adminId") Long adminId) {
+        return iAdminBindRequestService.getUserS(getUserSDto, adminId);
     }
 }

@@ -7,18 +7,25 @@ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.Mapper.UserMapper;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.Admin.BindStatusConditionDto;
+import main.index.meprojectone.domain.dto.Admin.GetUserSDto;
 import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
 import main.index.meprojectone.Mapper.AdminBindRequestMapper;
 import main.index.meprojectone.domain.entity.User;
+import main.index.meprojectone.domain.vo.Admin.BindStatusVo;
+import main.index.meprojectone.domain.vo.Admin.UserVo;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
 import main.index.meprojectone.enums.BindStatus;
 import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IAdminBindRequestService;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * <p>
@@ -33,6 +40,54 @@ import java.util.List;
 public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMapper, AdminBindRequest> implements IAdminBindRequestService {
 
     private final UserMapper userMapper;
+
+
+    @Override
+    public Result<List<UserVo>> getUserS(GetUserSDto getUserSDto, Long adminId) {
+
+        List<Long> userIds = new ArrayList<>(List.of());
+        userMapper.selectList(new LambdaQueryWrapper<User>().like(!Objects.equals(getUserSDto.getUsername(), ""), User::getUsername, getUserSDto.getUsername()).eq(!Objects.equals(getUserSDto.getEmail(), ""), User::getEmail, getUserSDto.getEmail()).eq(!Objects.equals(getUserSDto.getPhone(), ""), User::getPhone, getUserSDto.getPhone()))
+                .forEach(user -> userIds.add(user.getId()));
+
+        if (userIds.isEmpty()){
+            userIds.add((long) -1);
+        }
+
+        List<AdminBindRequest> adminBindRequests = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).in(AdminBindRequest::getUserId, userIds).eq(AdminBindRequest::getStatus, BindStatus.AGREED));
+
+        List<UserVo> userVo = List.of();
+        if (!adminBindRequests.isEmpty()) {
+            userVo = adminBindRequests.stream().map(u -> {
+                User user = userMapper.selectById(u.getUserId());
+                return UserVo.builder().id(u.getId()).userId(u.getUserId()).username(user.getUsername()).phone(user.getPhone()).email(user.getEmail()).bindTime(u.getAuditTime()).build();
+            }).toList();
+        }
+
+        return Result.success(userVo);
+    }
+
+    @Override
+    public Result<List<BindStatusVo>> getUserStatus(BindStatusConditionDto bindStatusConditionDto, Long adminId) {
+
+        List<Long> userIds = new ArrayList<>(List.of());
+        userMapper.selectList(new LambdaQueryWrapper<User>().like(User::getUsername, bindStatusConditionDto.getUsername())).forEach(i -> userIds.add(i.getId()));
+        if (userIds.isEmpty()){
+            userIds.add((long) -1);
+        }
+
+        List<AdminBindRequest> userStatus = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).eq(bindStatusConditionDto.getStatus() != null, AdminBindRequest::getStatus, bindStatusConditionDto.getStatus()).in(AdminBindRequest::getUserId, userIds)
+                .orderByDesc(AdminBindRequest::getId));
+
+        List<BindStatusVo> resultVo = List.of();
+        
+        if (!userStatus.isEmpty()){
+            resultVo = userStatus.stream().map(o -> {
+                return BindStatusVo.builder().id(o.getId()).userId(o.getUserId()).username(userMapper.selectById(o.getUserId()).getUsername()).status(o.getStatus()).applyTime(o.getApplyTime()).auditTime(o.getAuditTime()).build();
+            }).toList();
+        }
+
+        return Result.success(resultVo);
+    }
 
     @Override
     public Result<String> cancelBindAdminStatus(Long userId) {
