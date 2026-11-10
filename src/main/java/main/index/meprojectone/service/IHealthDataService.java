@@ -24,4 +24,6 @@ public interface IHealthDataService extends IService<HealthData> {
     Result<List<HealthDataVo>> getHealthDatas(Long userId);
 
     Result<List<HealthDataTabelVo>> getHealthDataMonthList(Long userId);
+
+    Result<String> deleteInformationById(Long informationId);
 }

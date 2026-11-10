@@ -45,10 +45,10 @@ public class FamilyGroupServiceImpl extends ServiceImpl<FamilyGroupMapper, Famil
     @Override
     public Result<String> getNewInvitationCode(Long userId) {
 
-        String verification = sendVerificationCodeUtil.verificationFamilyCode();
+        String verification = sendVerificationCodeUtil.inviteCode();
 
         while (baseMapper.exists(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, verification))){
-            verification = sendVerificationCodeUtil.verificationFamilyCode();
+            verification = sendVerificationCodeUtil.inviteCode();
         }
 
         long FamilyId = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>().eq(FamilyMember::getUserId, userId)).getFamilyId();
@@ -87,10 +87,10 @@ public class FamilyGroupServiceImpl extends ServiceImpl<FamilyGroupMapper, Famil
         try {
             log.info("createDto = {}", createFamilyDto);
 
-            String inviteCode = sendVerificationCodeUtil.verificationFamilyCode();
+            String inviteCode = sendVerificationCodeUtil.inviteCode();
 
             while (baseMapper.exists(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, inviteCode))) {
-                inviteCode = sendVerificationCodeUtil.verificationFamilyCode();
+                inviteCode = sendVerificationCodeUtil.inviteCode();
             }
 
 

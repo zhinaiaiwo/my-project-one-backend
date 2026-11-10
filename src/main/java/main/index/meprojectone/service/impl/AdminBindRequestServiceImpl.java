@@ -13,6 +13,7 @@ import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
 import main.index.meprojectone.Mapper.AdminBindRequestMapper;
 import main.index.meprojectone.domain.entity.User;
+import main.index.meprojectone.domain.vo.Admin.AdminBindUserVo;
 import main.index.meprojectone.domain.vo.Admin.BindStatusVo;
 import main.index.meprojectone.domain.vo.Admin.UserVo;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
@@ -43,17 +44,28 @@ public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMap
 
 
     @Override
+    public Result<List<AdminBindUserVo>> getAdminBindUserIdAndUsername(Long adminId) {
+
+        List<AdminBindUserVo> list = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).eq(AdminBindRequest::getStatus, BindStatus.AGREED)).stream().map(u -> {
+            return AdminBindUserVo.builder()
+                    .id(u.getUserId()).username(userMapper.selectById(u.getUserId()).getUsername()).email(userMapper.selectById(u.getUserId()).getEmail()).build();
+        }).toList();
+
+        return Result.success(list);
+    }
+
+    @Override
     public Result<List<UserVo>> getUserS(GetUserSDto getUserSDto, Long adminId) {
 
         List<Long> userIds = new ArrayList<>(List.of());
         userMapper.selectList(new LambdaQueryWrapper<User>().like(!Objects.equals(getUserSDto.getUsername(), ""), User::getUsername, getUserSDto.getUsername()).eq(!Objects.equals(getUserSDto.getEmail(), ""), User::getEmail, getUserSDto.getEmail()).eq(!Objects.equals(getUserSDto.getPhone(), ""), User::getPhone, getUserSDto.getPhone()))
                 .forEach(user -> userIds.add(user.getId()));
 
-        if (userIds.isEmpty()){
-            userIds.add((long) -1);
-        }
+//        if (userIds.isEmpty()){
+//            userIds.add((long) -1);
+//        }
 
-        List<AdminBindRequest> adminBindRequests = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).in(AdminBindRequest::getUserId, userIds).eq(AdminBindRequest::getStatus, BindStatus.AGREED));
+        List<AdminBindRequest> adminBindRequests = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).in(!userIds.isEmpty(), AdminBindRequest::getUserId, userIds).eq(AdminBindRequest::getStatus, BindStatus.AGREED));
 
         List<UserVo> userVo = List.of();
         if (!adminBindRequests.isEmpty()) {
@@ -71,11 +83,11 @@ public class AdminBindRequestServiceImpl extends ServiceImpl<AdminBindRequestMap
 
         List<Long> userIds = new ArrayList<>(List.of());
         userMapper.selectList(new LambdaQueryWrapper<User>().like(User::getUsername, bindStatusConditionDto.getUsername())).forEach(i -> userIds.add(i.getId()));
-        if (userIds.isEmpty()){
-            userIds.add((long) -1);
-        }
+//        if (userIds.isEmpty()){
+//            userIds.add((long) -1);
+//        }
 
-        List<AdminBindRequest> userStatus = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).eq(bindStatusConditionDto.getStatus() != null, AdminBindRequest::getStatus, bindStatusConditionDto.getStatus()).in(AdminBindRequest::getUserId, userIds)
+        List<AdminBindRequest> userStatus = baseMapper.selectList(new LambdaQueryWrapper<AdminBindRequest>().eq(AdminBindRequest::getAdminId, adminId).eq(bindStatusConditionDto.getStatus() != null, AdminBindRequest::getStatus, bindStatusConditionDto.getStatus()).in(!userIds.isEmpty(), AdminBindRequest::getUserId, userIds)
                 .orderByDesc(AdminBindRequest::getId));
 
         List<BindStatusVo> resultVo = List.of();

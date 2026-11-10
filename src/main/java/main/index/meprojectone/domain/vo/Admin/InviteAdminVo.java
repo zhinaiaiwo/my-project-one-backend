@@ -24,6 +24,7 @@ public class InviteAdminVo {
 
     @Schema(description = "【页面】被邀请人用户 ID，注册成功后回填")
     private Long inviteeId;
+    private String inviteeName;
 
     @Schema(description = "【页面】状态：-1 待使用 / 0 已过期 / 1 已使用（页面 InvitationCodeStatus）")
     private InviteCodeStatus status;
@@ -36,8 +37,6 @@ public class InviteAdminVo {
 
     @Schema(description = "【页面】创建时间（表格“创建时间”列）")
     private LocalDateTime createTime;
-
-
 
 
 }

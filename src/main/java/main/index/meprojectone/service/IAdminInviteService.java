@@ -1,7 +1,11 @@
 package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.entity.AdminInvite;
+import main.index.meprojectone.domain.vo.Admin.InviteAdminVo;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +17,7 @@ import main.index.meprojectone.domain.entity.AdminInvite;
  */
 public interface IAdminInviteService extends IService<AdminInvite> {
 
+    Result<List<InviteAdminVo>> getAdminInvite(Long adminId);
+
+    Result<String> createInvite(Long adminId);
 }

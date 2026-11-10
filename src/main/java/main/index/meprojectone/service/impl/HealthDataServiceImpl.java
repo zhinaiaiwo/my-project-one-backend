@@ -11,6 +11,7 @@ import main.index.meprojectone.domain.entity.HealthData;
 import main.index.meprojectone.Mapper.HealthDataMapper;
 import main.index.meprojectone.domain.vo.HealthDataTabelVo;
 import main.index.meprojectone.domain.vo.HealthDataVo;
+import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IHealthDataService;
 import org.springframework.stereotype.Service;
 
@@ -33,6 +34,16 @@ import java.util.stream.Collectors;
 public class HealthDataServiceImpl extends ServiceImpl<HealthDataMapper, HealthData> implements IHealthDataService {
 
     private final UserMapper userMapper;
+
+    @Override
+    public Result<String> deleteInformationById(Long informationId) {
+        try {
+            baseMapper.deleteById(informationId);
+            return Result.success("删除成功");
+        } catch (Exception e) {
+            throw new BizException("操作失败，请重试");
+        }
+    }
 
     @Override
     public Result<List<HealthDataTabelVo>> getHealthDataMonthList(Long userId) {

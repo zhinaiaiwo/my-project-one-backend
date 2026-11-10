@@ -57,4 +57,9 @@ public class HealthDataController {
     public Result<List<HealthDataTabelVo>> getHealthDataMonth(@RequestParam("userId") Long userId){
         return iHealthDataService.getHealthDataMonthList(userId);
     }
+
+    @DeleteMapping("/deleteHealthInformation")
+    public Result<String> deleteInformation(@RequestParam("informationId") Long informationId) {
+        return iHealthDataService.deleteInformationById(informationId);
+    }
 }

@@ -2,8 +2,6 @@ package main.index.meprojectone.Utils;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
@@ -28,7 +26,7 @@ public class SendVerificationCodeUtil {
     private static final String CHAR_POOL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 
-    public String verificationFamilyCode() {
+    public String inviteCode() {
         StringBuilder sb = new StringBuilder(6);
         for (int i = 0; i < 8; i++) {
             sb.append(CHAR_POOL.charAt(RANDOM.nextInt(CHAR_POOL.length())));

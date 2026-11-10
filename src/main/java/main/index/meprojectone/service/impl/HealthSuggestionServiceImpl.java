@@ -5,17 +5,22 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.Mapper.AdminBindRequestMapper;
+import main.index.meprojectone.Mapper.UserMapper;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.Admin.SendMsgDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
 import main.index.meprojectone.domain.entity.HealthSuggestion;
 import main.index.meprojectone.Mapper.HealthSuggestionMapper;
+import main.index.meprojectone.domain.vo.Admin.AdminMsgVo;
 import main.index.meprojectone.domain.vo.MsgVo;
 import main.index.meprojectone.domain.vo.MsgListVo;
 import main.index.meprojectone.enums.BindStatus;
+import main.index.meprojectone.enums.MessageStatus;
 import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IHealthSuggestionService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -33,6 +38,29 @@ import java.util.Objects;
 public class HealthSuggestionServiceImpl extends ServiceImpl<HealthSuggestionMapper, HealthSuggestion> implements IHealthSuggestionService {
 
     private final AdminBindRequestMapper adminBindRequestMapper;
+    private final UserMapper userMapper;
+
+    @Override
+    public Result<List<AdminMsgVo>> getMsgAll(Long adminId) {
+
+        List<AdminMsgVo> adminMsgVos = baseMapper.selectList(new LambdaQueryWrapper<HealthSuggestion>().eq(HealthSuggestion::getAdminId, adminId).orderByDesc(HealthSuggestion::getId)).stream().map(m -> {
+            return AdminMsgVo.builder().id(m.getId()).username(userMapper.selectById(m.getUserId()).getUsername()).title(m.getTitle()).detail(m.getContent()).SendTime(m.getSendTime()).status(m.getIsRead()).build();
+        }).toList();
+
+        return Result.success(adminMsgVos);
+    }
+
+    @Override
+    public Result<String> sendMsg(Long adminId, SendMsgDto sendMsgDto) {
+
+        HealthSuggestion Msg = HealthSuggestion.builder().adminId(adminId).userId(sendMsgDto.getUserId()).title(sendMsgDto.getTitle()).content(sendMsgDto.getDetail()).isRead(MessageStatus.UNREAD).sendTime(LocalDateTime.now()).build();
+        try {
+            save(Msg);
+            return Result.success("发送成功");
+        } catch (Exception e) {
+            throw new BizException("建议发送失败");
+        }
+    }
 
     @Override
     public Result<MsgVo> getMsgById(Long id) {

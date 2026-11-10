@@ -6,6 +6,7 @@ import main.index.meprojectone.domain.dto.Admin.BindStatusConditionDto;
 import main.index.meprojectone.domain.dto.Admin.GetUserSDto;
 import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
+import main.index.meprojectone.domain.vo.Admin.AdminBindUserVo;
 import main.index.meprojectone.domain.vo.Admin.BindStatusVo;
 import main.index.meprojectone.domain.vo.Admin.UserVo;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
@@ -32,4 +33,5 @@ public interface IAdminBindRequestService extends IService<AdminBindRequest> {
 
     Result<List<UserVo>> getUserS(GetUserSDto getUserSDto, Long adminId);
 
+    Result<List<AdminBindUserVo>> getAdminBindUserIdAndUsername(Long adminId);
 }

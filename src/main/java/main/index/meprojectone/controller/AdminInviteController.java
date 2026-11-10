@@ -1,9 +1,13 @@
 package main.index.meprojectone.controller;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import lombok.RequiredArgsConstructor;
+import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.vo.Admin.InviteAdminVo;
+import main.index.meprojectone.service.IAdminInviteService;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 /**
  * <p>
@@ -15,6 +19,19 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/admin-invite")
+@RequiredArgsConstructor
 public class AdminInviteController {
+
+    private final IAdminInviteService iAdminInviteService;
+
+    @GetMapping("/getAllCode")
+    public Result<List<InviteAdminVo>> getAdminInvite(@RequestParam("adminId") Long adminId){
+        return iAdminInviteService.getAdminInvite(adminId);
+    }
+
+    @PostMapping("/create-invite")
+    public Result<String> createInvite(@RequestParam("adminId") Long adminId) {
+        return iAdminInviteService.createInvite(adminId);
+    }
 
 }

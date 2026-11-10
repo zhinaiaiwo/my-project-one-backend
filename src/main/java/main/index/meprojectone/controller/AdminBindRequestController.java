@@ -6,10 +6,10 @@ import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.Admin.BindStatusConditionDto;
 import main.index.meprojectone.domain.dto.Admin.GetUserSDto;
 import main.index.meprojectone.domain.dto.AdminBindIdDto;
+import main.index.meprojectone.domain.vo.Admin.AdminBindUserVo;
 import main.index.meprojectone.domain.vo.Admin.BindStatusVo;
 import main.index.meprojectone.domain.vo.Admin.UserVo;
 import main.index.meprojectone.domain.vo.AdminAndStatusVo;
-import main.index.meprojectone.enums.BindStatus;
 import main.index.meprojectone.service.IAdminBindRequestService;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,5 +56,10 @@ public class AdminBindRequestController {
     @PostMapping("/getUserS")
     public Result<List<UserVo>> getUserS(@RequestBody GetUserSDto getUserSDto, @RequestParam("adminId") Long adminId) {
         return iAdminBindRequestService.getUserS(getUserSDto, adminId);
+    }
+
+    @GetMapping("/getAdminBindUser")
+    public Result<List<AdminBindUserVo>> getAdminBindUser(@RequestParam("adminId") Long adminId) {
+        return iAdminBindRequestService.getAdminBindUserIdAndUsername(adminId);
     }
 }

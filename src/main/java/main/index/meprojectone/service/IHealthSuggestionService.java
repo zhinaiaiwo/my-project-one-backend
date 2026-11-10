@@ -2,7 +2,9 @@ package main.index.meprojectone.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
+import main.index.meprojectone.domain.dto.Admin.SendMsgDto;
 import main.index.meprojectone.domain.entity.HealthSuggestion;
+import main.index.meprojectone.domain.vo.Admin.AdminMsgVo;
 import main.index.meprojectone.domain.vo.MsgVo;
 import main.index.meprojectone.domain.vo.MsgListVo;
 
@@ -23,4 +25,8 @@ public interface IHealthSuggestionService extends IService<HealthSuggestion> {
     Result<List<MsgVo>> getMsgList(Long userId);
 
     Result<MsgVo> getMsgById(Long id);
+
+    Result<String> sendMsg(Long adminId, SendMsgDto sendMsgDto);
+
+    Result<List<AdminMsgVo>> getMsgAll(Long adminId);
 }
