@@ -49,6 +49,7 @@ public class HealthDataVo {
 
     // 来源  (系统自动补充)
     private Long source;
+    private String sourceName;
     // 备注
     private String remark;
     // 记录时间, 自动生成
@@ -57,4 +58,5 @@ public class HealthDataVo {
     private LocalDateTime updateTime;
     // 最后更新用户
     private Long updateUser;
+    private String updateUserName;
 }

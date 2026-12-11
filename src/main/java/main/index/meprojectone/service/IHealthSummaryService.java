@@ -21,4 +21,6 @@ public interface IHealthSummaryService extends IService<HealthSummary> {
     Result<List<MsgVo>> getMsgList(Long userId);
 
     Result<MsgVo> getMsgDetails(Long msgId);
+
+    Result<String> createNewSummary(Long userId);
 }

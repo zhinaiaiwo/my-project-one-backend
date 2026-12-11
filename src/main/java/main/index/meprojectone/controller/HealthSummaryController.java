@@ -5,11 +5,7 @@ import lombok.RequiredArgsConstructor;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.vo.MsgVo;
 import main.index.meprojectone.service.IHealthSummaryService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -37,5 +33,11 @@ public class HealthSummaryController {
     public Result<MsgVo> getAIMsgDetails(@RequestParam("msgId") Long msgId) {
         return iHealthSummaryService.getMsgDetails(msgId);
     }
+
+    @PutMapping("/ai-summary")
+    public Result<String> aiCreateSummary(@RequestParam("userId") Long userId) {
+        return iHealthSummaryService.createNewSummary(userId);
+    }
+
 
 }

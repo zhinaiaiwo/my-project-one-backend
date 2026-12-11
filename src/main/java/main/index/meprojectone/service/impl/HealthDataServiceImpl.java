@@ -68,7 +68,12 @@ public class HealthDataServiceImpl extends ServiceImpl<HealthDataMapper, HealthD
 
         List<HealthDataVo> healthDataList = healthDataS.stream().map(o -> {
 
-            return HealthDataVo.builder().healthInformationId(o.getId()).username(userMapper.selectById(o.getUserId()).getUsername()).height(o.getHeight()).weight(o.getWeight()).diastolicPressure(o.getDiastolicPressure()).systolicBloodPressure(o.getSystolicPressure()).bloodSugar(o.getBloodSugar()).heartRate(o.getHeartRate()).bloodOxygen(o.getBloodOxygen()).bmi(o.getBmi()).sleepTime(o.getSleepTime()).sleepQuality(o.getSleepQuality()).symptoms(o.getSymptoms()).isMedicationTaken(o.getIsMedicationTaken()).isFasting(o.getIsFasting()).source(o.getRecorderId()).remark(o.getRemark()).recordTime(o.getRecordTime()).updateTime(o.getUpdateTime()).updateUser(o.getUpdateBy()).build();
+            return HealthDataVo.builder().healthInformationId(o.getId()).username(userMapper.selectById(o.getUserId()).getUsername()).height(o.getHeight())
+                    .weight(o.getWeight()).diastolicPressure(o.getDiastolicPressure()).systolicBloodPressure(o.getSystolicPressure()).bloodSugar(o.getBloodSugar())
+                    .heartRate(o.getHeartRate()).bloodOxygen(o.getBloodOxygen()).bmi(o.getBmi()).sleepTime(o.getSleepTime()).sleepQuality(o.getSleepQuality())
+                    .symptoms(o.getSymptoms()).isMedicationTaken(o.getIsMedicationTaken()).isFasting(o.getIsFasting()).source(o.getRecorderId()).remark(o.getRemark())
+                    .recordTime(o.getRecordTime()).updateTime(o.getUpdateTime()).updateUser(o.getUpdateBy())
+                    .sourceName(userMapper.selectById(o.getRecorderId()).getUsername()).updateUserName(userMapper.selectById(o.getUpdateBy()).getUsername()).build();
         }).collect(Collectors.toList());
 
         return Result.success(healthDataList);
@@ -77,7 +82,12 @@ public class HealthDataServiceImpl extends ServiceImpl<HealthDataMapper, HealthD
     @Override
     public Result<String> inset(HealthDataDto healthDataDto) {
 
-        HealthData healthData = HealthData.builder().userId(healthDataDto.getUserId()).recorderId(healthDataDto.getRecorderId()).recordTime(LocalDateTime.now()).height(healthDataDto.getHeight()).weight(healthDataDto.getWeight()).bmi(healthDataDto.getBMI()).diastolicPressure(healthDataDto.getDiastolicPressure()).systolicPressure(healthDataDto.getSystolicBloodPressure()).bloodSugar(healthDataDto.getBloodSugar()).heartRate(healthDataDto.getHeartRate()).bloodOxygen(healthDataDto.getBloodOxygen()).sleepTime(healthDataDto.getSleepTime()).sleepQuality(healthDataDto.getSleepQuality()).symptoms(healthDataDto.getSymptoms()).isMedicationTaken(healthDataDto.getIsMedicationTaken()).isFasting(healthDataDto.getIsFasting()).remark(healthDataDto.getRemark()).updateBy(healthDataDto.getUpdateBy()).updateTime(LocalDateTime.now()).build();
+        HealthData healthData = HealthData.builder().userId(healthDataDto.getUserId()).recorderId(healthDataDto.getRecorderId()).recordTime(LocalDateTime.now())
+                .height(healthDataDto.getHeight()).weight(healthDataDto.getWeight()).bmi(healthDataDto.getBMI()).diastolicPressure(healthDataDto.getDiastolicPressure())
+                .systolicPressure(healthDataDto.getSystolicBloodPressure()).bloodSugar(healthDataDto.getBloodSugar()).heartRate(healthDataDto.getHeartRate())
+                .bloodOxygen(healthDataDto.getBloodOxygen()).sleepTime(healthDataDto.getSleepTime()).sleepQuality(healthDataDto.getSleepQuality())
+                .symptoms(healthDataDto.getSymptoms()).isMedicationTaken(healthDataDto.getIsMedicationTaken()).isFasting(healthDataDto.getIsFasting()).remark(healthDataDto.getRemark())
+                .updateBy(healthDataDto.getUpdateBy()).updateTime(LocalDateTime.now()).build();
 
         save(healthData);
         return Result.success();

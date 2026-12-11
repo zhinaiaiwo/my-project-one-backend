@@ -1,6 +1,7 @@
 package main.index.meprojectone.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
@@ -72,6 +73,8 @@ public class HealthSuggestionServiceImpl extends ServiceImpl<HealthSuggestionMap
                 .title(healthSuggestion.getTitle())
                 .details(healthSuggestion.getContent())
                 .build();
+
+        baseMapper.update(new LambdaUpdateWrapper<HealthSuggestion>().eq(HealthSuggestion::getId, id).set(HealthSuggestion::getIsRead, MessageStatus.READ));
 
         return Result.success(msgVo);
     }
