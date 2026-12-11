@@ -1,5 +1,6 @@
 package main.index.meprojectone.domain.vo.Admin;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,6 +22,7 @@ public class AdminMsgVo {
     private String username;
     private String title;
     private String detail;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime SendTime;
     private MessageStatus status;
 }

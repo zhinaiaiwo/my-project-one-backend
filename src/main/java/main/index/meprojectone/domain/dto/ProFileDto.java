@@ -1,5 +1,8 @@
 package main.index.meprojectone.domain.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,33 +14,20 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-//@Builder
 public class ProFileDto {
-
-//    id: 1,
-//    name: '张三',
-//    mail: '123456789@163.com',
-//    gender: '男', // 性别
-//    age: '', // 年龄
-//    phone: '132',
-//    DateOfBirth: '',   // 出生日期
-//
-//    emergency: { name: '李四', relationship: 1, phone: '12345678901', mail: '' },   // 应急联系人
-//
-//    createTime: new Date().toISOString(),  // 注册时间（只读）
-//    updateTime: new Date().toISOString(),  // 更新时间 (每次更新自动填写)
 
     private Long id;
     private String name;
+    @NotBlank(message = "邮箱不能为空")
+    @Email(message = "邮箱格式不正确")
     private String mail;
     private String gender;
     private Integer age;
     private String phone;
+    @PastOrPresent(message = "出生日期不能晚于今天")
     private LocalDate dateOfBirth;
-    // 应急联系人
+    private String avatar;
+    /** 应急联系人；不传表示不修改，传空对象表示清空 */
     private Emergency emergency;
-//    private LocalDateTime createTime;
-//    private LocalDateTime updateTime;
-
 
 }

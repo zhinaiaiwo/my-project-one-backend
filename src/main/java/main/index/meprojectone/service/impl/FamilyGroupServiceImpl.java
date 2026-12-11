@@ -5,22 +5,28 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import main.index.meprojectone.Mapper.FamilyGroupMapper;
 import main.index.meprojectone.Mapper.FamilyMemberMapper;
+import main.index.meprojectone.Mapper.UserMapper;
 import main.index.meprojectone.Utils.RedisUtil;
 import main.index.meprojectone.Utils.SendVerificationCodeUtil;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.CreateFamilyDto;
 import main.index.meprojectone.domain.entity.FamilyGroup;
-import main.index.meprojectone.Mapper.FamilyGroupMapper;
 import main.index.meprojectone.domain.entity.FamilyMember;
+import main.index.meprojectone.domain.entity.User;
 import main.index.meprojectone.domain.vo.MyFamilyDataVo;
 import main.index.meprojectone.enums.FamilyUserType;
+import main.index.meprojectone.enums.UserType;
 import main.index.meprojectone.expception.BizException;
 import main.index.meprojectone.service.IFamilyGroupService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
@@ -33,100 +39,156 @@ import java.util.concurrent.TimeUnit;
  * @author author
  * @since 2026-10-22
  */
-@Service
 @Slf4j
+@Service
 @RequiredArgsConstructor
 public class FamilyGroupServiceImpl extends ServiceImpl<FamilyGroupMapper, FamilyGroup> implements IFamilyGroupService {
 
     private final SendVerificationCodeUtil sendVerificationCodeUtil;
     private final RedisUtil redisUtil;
     private final FamilyMemberMapper familyMemberMapper;
+    private final UserMapper userMapper;
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Result<MyFamilyDataVo> create(CreateFamilyDto createFamilyDto) {
+
+        if (createFamilyDto == null || createFamilyDto.getCreateUser() == null) {
+            throw new BizException("缺少创建人信息");
+        }
+        String familyName = createFamilyDto.getName() == null ? "" : createFamilyDto.getName().trim();
+        if (!StringUtils.hasText(familyName)) {
+            throw new BizException("家庭名称不能为空");
+        }
+        if (familyName.length() > 50) {
+            throw new BizException("家庭名称不能超过 50 个字符");
+        }
+
+        User creator = userMapper.selectById(createFamilyDto.getCreateUser());
+        if (creator == null || creator.getRole() != UserType.USER) {
+            throw new BizException("用户不存在");
+        }
+        if (familyMemberMapper.exists(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getUserId, creator.getId()))) {
+            throw new BizException("您已经加入了一个家庭，不能重复创建");
+        }
+
+        String inviteCode = generateUniqueInviteCode();
+
+        FamilyGroup familyGroup = FamilyGroup.builder()
+                .creatorId(creator.getId())
+                .familyName(familyName)
+                .inviteCode(inviteCode)
+                .build();
+        save(familyGroup);
+
+        familyMemberMapper.insert(FamilyMember.builder()
+                .familyId(familyGroup.getId())
+                .userId(creator.getId())
+                .memberType(FamilyUserType.CREATOR)
+                .inviterId(null)
+                .joinTime(LocalDateTime.now())
+                .build());
+
+        cacheInviteCode(familyGroup, inviteCode, creator.getId());
+
+        return Result.success(MyFamilyDataVo.builder()
+                .familyId(familyGroup.getId())
+                .familyName(familyName)
+                .familyType(FamilyUserType.CREATOR)
+                .familyUserLength(1L)
+                .build());
+    }
 
     @Override
     public Result<String> getNewInvitationCode(Long userId) {
 
-        String verification = sendVerificationCodeUtil.inviteCode();
-
-        while (baseMapper.exists(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, verification))){
-            verification = sendVerificationCodeUtil.inviteCode();
+        FamilyMember member = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getUserId, userId));
+        if (member == null) {
+            throw new BizException("您还没有加入家庭");
         }
 
-        long FamilyId = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>().eq(FamilyMember::getUserId, userId)).getFamilyId();
+        FamilyGroup familyGroup = baseMapper.selectById(member.getFamilyId());
+        if (familyGroup == null) {
+            throw new BizException("家庭不存在或已解散");
+        }
 
-        baseMapper.update(new LambdaUpdateWrapper<FamilyGroup>().eq(FamilyGroup::getId, FamilyId).set(FamilyGroup::getInviteCode, verification));
+        String inviteCode = generateUniqueInviteCode();
+        baseMapper.update(null, new LambdaUpdateWrapper<FamilyGroup>()
+                .eq(FamilyGroup::getId, familyGroup.getId())
+                .set(FamilyGroup::getInviteCode, inviteCode));
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("inviteCode", verification);
-        map.put("inviteCodeUser", userId);
-
-        redisUtil.set(String.valueOf(baseMapper.selectOne(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, verification)).getId()), map, 7L, TimeUnit.DAYS);
-
-
-        return Result.success(verification);
+        cacheInviteCode(familyGroup, inviteCode, userId);
+        return Result.success(inviteCode);
     }
 
     @Override
     public Result<String> getOldInvitationCode(Long userId) {
 
-        Long familyId = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>().eq(FamilyMember::getUserId, userId)).getFamilyId();
-
-        String inviteCode = baseMapper.selectOne(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getId, familyId)).getInviteCode();
-
-        Map<String, Object> map = (Map<String, Object>) redisUtil.get(String.valueOf(familyId));
-
-        if (Objects.equals(map.get("inviteCode"), inviteCode)) {
-            return Result.success(inviteCode);
+        FamilyMember member = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getUserId, userId));
+        if (member == null) {
+            throw new BizException("您还没有加入家庭");
         }
 
+        FamilyGroup familyGroup = baseMapper.selectById(member.getFamilyId());
+        if (familyGroup == null) {
+            throw new BizException("家庭不存在或已解散");
+        }
+
+        Object cached = redisUtil.get(String.valueOf(familyGroup.getId()));
+        if (cached instanceof Map<?, ?> map && Objects.equals(map.get("inviteCode"), familyGroup.getInviteCode())) {
+            return Result.success(familyGroup.getInviteCode());
+        }
+        // Redis 中不存在（过期或重启）时，让前端提示刷新邀请码
         return Result.success();
     }
 
     @Override
-    public Result<MyFamilyDataVo> create(CreateFamilyDto createFamilyDto) {
+    @Transactional(rollbackFor = Exception.class)
+    public Result<String> dissolveFamily(Long operatorId) {
 
-        try {
-            log.info("createDto = {}", createFamilyDto);
-
-            String inviteCode = sendVerificationCodeUtil.inviteCode();
-
-            while (baseMapper.exists(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, inviteCode))) {
-                inviteCode = sendVerificationCodeUtil.inviteCode();
-            }
-
-
-
-            // 创建家庭， 添加一个家庭记录
-            save(FamilyGroup.builder().creatorId(createFamilyDto.getCreateUser()).familyName(createFamilyDto.getName()).inviteCode(inviteCode).build());
-
-            // 自己加入上面创建的家庭
-            FamilyGroup familyGroup = baseMapper.selectOne(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getCreatorId, createFamilyDto.getCreateUser()).eq(FamilyGroup::getFamilyName, createFamilyDto.getName()));
-
-            familyMemberMapper.insert(FamilyMember.builder().familyId(familyGroup.getId()).userId(familyGroup.getCreatorId()).memberType(FamilyUserType.CREATOR).inviterId(familyGroup.getCreatorId()).joinTime(LocalDateTime.now()).build());
-                // 获取家庭的id
-            Long familyId = baseMapper.selectOne(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getCreatorId, createFamilyDto.getCreateUser()).eq(FamilyGroup::getFamilyName, createFamilyDto.getName())).getId();
-
-
-            // 封装上面的 MyFamilyDataVo
-            MyFamilyDataVo myFamilyDataVo = MyFamilyDataVo.builder()
-                    .familyName(createFamilyDto.getName())
-                    .familyType(FamilyUserType.CREATOR)
-                    .familyId(familyId)
-                    .familyUserLength(((Number) familyMemberMapper.selectList(new LambdaQueryWrapper<FamilyMember>().eq(FamilyMember::getId, familyId)).size()).longValue())
-                    .build();
-
-            Map<String, Object> map = new HashMap<>();
-            map.put("inviteCode", inviteCode);
-            map.put("inviteCodeUser", familyGroup.getCreatorId());
-            // 邀请码放 Redis 里面 7 天，每次获取和使用都会和Redis里面的进行比较，除获取新邀请码以外
-            redisUtil.set(String.valueOf(familyGroup.getId()), map, 7L, TimeUnit.DAYS);
-
-
-            return Result.success(myFamilyDataVo);
-
-        } catch (Exception e) {
-            log.info("e = ", e);
-            throw new BizException("参数有问题");
+        FamilyMember member = familyMemberMapper.selectOne(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getUserId, operatorId));
+        if (member == null) {
+            throw new BizException("您还没有加入家庭");
+        }
+        if (member.getMemberType() != FamilyUserType.CREATOR) {
+            throw new BizException("只有创建人可以解散家庭");
         }
 
+        List<FamilyMember> members = familyMemberMapper.selectList(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getFamilyId, member.getFamilyId()));
+        if (members.size() > 1) {
+            throw new BizException("家庭还有其他成员，请先移除成员");
+        }
+
+        familyMemberMapper.delete(new LambdaQueryWrapper<FamilyMember>()
+                .eq(FamilyMember::getFamilyId, member.getFamilyId()));
+        baseMapper.deleteById(member.getFamilyId());
+        redisUtil.delete(String.valueOf(member.getFamilyId()));
+
+        return Result.success("家庭已解散");
+    }
+
+    private String generateUniqueInviteCode() {
+        String code = sendVerificationCodeUtil.inviteCode();
+        int guard = 0;
+        while (baseMapper.exists(new LambdaQueryWrapper<FamilyGroup>().eq(FamilyGroup::getInviteCode, code))) {
+            code = sendVerificationCodeUtil.inviteCode();
+            if (++guard > 20) {
+                throw new BizException("邀请码生成失败，请重试");
+            }
+        }
+        return code;
+    }
+
+    private void cacheInviteCode(FamilyGroup familyGroup, String inviteCode, Long inviterId) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("inviteCode", inviteCode);
+        map.put("inviteCodeUser", inviterId);
+        // 邀请码放 Redis 7 天，7 天内可重复使用
+        redisUtil.set(String.valueOf(familyGroup.getId()), map, 7L, TimeUnit.DAYS);
     }
 }

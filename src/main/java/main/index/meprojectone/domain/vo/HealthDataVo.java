@@ -2,6 +2,7 @@ package main.index.meprojectone.domain.vo;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
 
@@ -49,12 +50,16 @@ public class HealthDataVo {
 
     // 来源  (系统自动补充)
     private Long source;
+    private String sourceName;
     // 备注
     private String remark;
     // 记录时间, 自动生成
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime recordTime;
     // 最后修改时间
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime updateTime;
     // 最后更新用户
     private Long updateUser;
+    private String updateUserName;
 }

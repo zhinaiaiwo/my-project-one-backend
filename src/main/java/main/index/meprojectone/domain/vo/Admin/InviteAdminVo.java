@@ -1,5 +1,6 @@
 package main.index.meprojectone.domain.vo.Admin;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -30,12 +31,15 @@ public class InviteAdminVo {
     private InviteCodeStatus status;
 
     @Schema(description = "【页面】过期时间（表格“过期时间”列）")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime expireTime;
 
     @Schema(description = "【页面】使用时间（表格“使用时间”列）")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime usedTime;
 
     @Schema(description = "【页面】创建时间（表格“创建时间”列）")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createTime;
 
 

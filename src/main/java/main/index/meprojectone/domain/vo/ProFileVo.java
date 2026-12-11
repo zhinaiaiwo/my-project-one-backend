@@ -1,5 +1,6 @@
 package main.index.meprojectone.domain.vo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Builder;
 import lombok.Data;
 import main.index.meprojectone.common.Emergency;
@@ -11,19 +12,6 @@ import java.time.LocalDateTime;
 @Builder
 public class ProFileVo {
 
-//    id: 1,
-//    name: '张三',
-//    mail: '123456789@163.com',
-//    gender: '男', // 性别
-//    age: '', // 年龄
-//    phone: '132',
-//    DateOfBirth: '',   // 出生日期
-//
-//    emergency: { name: '李四', relationship: 1, phone: '12345678901', mail: '' },   // 应急联系人
-//
-//    createTime: new Date().toISOString(),  // 注册时间（只读）
-//    updateTime: new Date().toISOString(),  // 更新时间 (每次更新自动填写)
-
     private Long id;
     private String name;
     private String mail;
@@ -31,10 +19,12 @@ public class ProFileVo {
     private Integer age;
     private String phone;
     private LocalDate dateOfBirth;
+    private String avatar;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime;
     // 应急联系人
     private Emergency emergency;
-//    private LocalDateTime createTime;
-//    private LocalDateTime updateTime;
-
 
 }

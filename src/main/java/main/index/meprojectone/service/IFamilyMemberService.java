@@ -25,5 +25,9 @@ public interface IFamilyMemberService extends IService<FamilyMember> {
 
     Result<MyFamilyDataVo> getFamilyDatails(Long userId);
 
-    Result<String> updateUserType(FamilyUserTypeDto familyUserTypeDto);
+    Result<String> updateUserType(FamilyUserTypeDto familyUserTypeDto, Long operatorId);
+
+    Result<String> quitFamily(Long userId);
+
+    Result<String> kickMember(Long operatorId, Long targetUserId);
 }

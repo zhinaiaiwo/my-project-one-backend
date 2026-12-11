@@ -7,7 +7,7 @@
 - 目标库：MySQL 5.7 / 8.0
 - 表数量：9 张
 - 数据：只建表，不带演示数据
-- 库名：`my_project_one`（在脚本 `CREATE DATABASE` 处改）
+- 库名：默认 `my-project-one`（与 `SPRING_MYSQL_DATABASE` 保持一致，改库名时一起改）
 
 ## 功能覆盖清单（按页面操作逐条核对）
 
@@ -18,7 +18,7 @@
 | 管理员注册（授权码 / 邀请码） | `user.role=2`、`admin_invite`（回填 `invitee_id`、`status=1`、`used_time`） | ✅ |
 | 更改密码 | `user.password` | ✅ |
 | 个人资料、应急联系人 | `user`、`user_emergency_contact` | ✅ |
-| 创建 / 加入 / 退出 / 解散家庭 | `family_group`、`family_member` | ✅（“一人一家庭”由后端校验） |
+| 创建 / 加入 / 退出 / 解散家庭 | `family_group`、`family_member` | ✅（“一人一家庭”、创建人解散、监护人踢人均由后端校验） |
 | 家庭名称、邀请码、成员列表 | `family_group`、`family_member` + `user` + `COUNT(*)` | ✅ |
 | 选择 / 取消 / 重新申请健康管理员 | `admin_bind_request.status`（-1/0/1/2） | ✅ |
 | 管理员审批、已绑定用户列表 | `admin_bind_request` + `user`（`audit_time` 即绑定时间） | ✅ |
@@ -29,7 +29,7 @@
 | 发送建议、接收建议、已读状态 | `health_suggestion` | ✅ |
 | 总结报告列表 / 详情 | `health_summary` | ✅ |
 | 管理员卡片头像、管理员证件照 | `user.avatar`（文件存本地或 OSS，库里只存 URL） | ✅ |
-| 健康规则校验 / 预警 / 步数卡路里 | —— | ⏳ 前端没有入口，后续需要时再补表 |
+| 健康规则校验 / 预警 / 步数卡路里 | `health_data`（BMI/血压/血糖/睡眠等规则） | ✅ 报告内实现规则分析，不单独建表；步数、卡路里前端未录入，暂不建字段 |
 
 ## 表与页面的对应关系
 
@@ -51,7 +51,7 @@
 | --- | --- |
 | `user.familyId` / `familyname` / `familytype` / `familyUserlenth` | `family_member`（当前用户那条的 `family_id`、`member_type`）+ `family_group.family_name`；人数用 `COUNT(*)` |
 | `family[].id` / `name` | `family_member.user_id` → `user.username` |
-| `family[].type`（0/1/2） | `family_member.member_type` |
+| `family[].type`（1/2/3） | `family_member.member_type` |
 | `family[].Inviter` | `family_member.inviter_id` |
 | `family[].JoinTime` | `family_member.join_time` |
 | 健康表单的 `username`（选中的家庭成员） | `health_data.user_id` |
@@ -103,7 +103,7 @@
 | 字段 | 取值 |
 | --- | --- |
 | `user.role` | 1 普通用户，2 健康管理员 |
-| `family_member.member_type` | 0 创建人，1 监护人，2 被监护人 |
+| `family_member.member_type` | 1 创建人，2 监护人，3 被监护人 |
 | `admin_invite.status` | -1 待使用，0 已过期，1 已使用 |
 | `admin_bind_request.status` | -1 待审批，0 已拒绝，1 已同意，2 已解除 |
 | `health_data.sleep_quality` | `Excellent` / `Good` / `Poor`（前端提交值） |
@@ -122,4 +122,6 @@ mysql -u root -p < init.sql
 - 密码：`VARCHAR(100)`，BCrypt（60 位）或 MD5（32 位）都放得下，建议 BCrypt。
 - 验证码、登录 Token：Redis（`email:code:{email}`、`token:{userId}`），不占表。
 - 头像/证件照：文件走本地 `/uploads` 或 OSS，`user.avatar` 只存 URL。
-- `content` 是 HTML，前端用 `v-html` 渲染，后端保存前需做 XSS 白名单过滤（如 Jsoup）。
+- `content` 是 HTML，前端用 `v-html` 渲染，后端保存前需做 XSS 白名单过滤（已用 Jsoup 实现）。
+- 健康总结报告：由后端规则引擎/可选 DeepSeek 生成 HTML 后写入 `health_summary.content`，前端用 DOMPurify 二次过滤。
+- 启动时自动执行 `init.sql`（`spring.sql.init.mode=always`，语句全部为 `CREATE TABLE IF NOT EXISTS`，可重复执行）。

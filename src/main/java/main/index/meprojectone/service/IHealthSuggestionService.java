@@ -5,8 +5,8 @@ import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.Admin.SendMsgDto;
 import main.index.meprojectone.domain.entity.HealthSuggestion;
 import main.index.meprojectone.domain.vo.Admin.AdminMsgVo;
-import main.index.meprojectone.domain.vo.MsgVo;
 import main.index.meprojectone.domain.vo.MsgListVo;
+import main.index.meprojectone.domain.vo.MsgVo;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public interface IHealthSuggestionService extends IService<HealthSuggestion> {
 
     Result<List<MsgVo>> getMsgList(Long userId);
 
-    Result<MsgVo> getMsgById(Long id);
+    Result<MsgVo> getMsgById(Long id, Long userId);
 
     Result<String> sendMsg(Long adminId, SendMsgDto sendMsgDto);
 

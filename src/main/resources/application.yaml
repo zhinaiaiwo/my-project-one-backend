@@ -2,39 +2,8 @@ spring:
   application:
     name: me-project-one
 
-  # rabbitmq:
-  #  host: ${RABBIT_MQ_HOST:localhost}
-  #  port: ${RABBIT_MQ_PORT:5672}
-  #  user: ${RABBIT_MQ_USER:admin}
-  #  password: ${RABBIT_MQ_PASSWORD:123456}
-  #
-  #
-  #mysql:
-  #  host: ${MYSQL_HOST:localhost}
-  #  port: ${MYSQL_PORT:3306}
-  #  user: ${MYSQL_USER:root}
-  #  password: ${MYSQL_PASSWORD:123456}
-  #  database: ${MYSQL_DATABASE: ''}
-  #
-  #Redis:
-  #  host: ${REDIS_HOST:localhost}
-  #  port: ${REDIS_PORT:6379}
-  #  password: ${REDIS_PASSWORD:123456}
-  #
-  #mail:
-  #  host: ${SPRING_MAIL_HOST:smtp.163.com}
-  #  password: ${SPRING_MAIL_PASS:SYtyVGEfejWbL73F}
-  #  psrt: ${SPRING_MAIL_PORT:465}
-  #  user: ${SPRING_MAIL_USER:spbttest@163.com}
-
-  #  jackson:
-  #    date-format: yyyy-MM-dd HH:mm:ss
-  #    time-zone: GMT+8
-  #    serialization:
-  #      write-dates-as-timestamps: false
-
   datasource:
-    url: JDBC:mysql://${SPRING_MYSQL_HOST:localhost}:${SPRING_MYSQL_PORT:3306}/${SPRING_MYSQL_DATABASE}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://${SPRING_MYSQL_HOST:localhost}:${SPRING_MYSQL_PORT:3306}/${SPRING_MYSQL_DATABASE:my-project-one}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8
     username: ${SPRING_MYSQL_USER:root}
     password: ${SPRING_MYSQL_PASS:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -59,12 +28,11 @@ spring:
     password: ${SPRING_MQ_PASS:123456}
     virtual-host: ${SPRING_MQ_VIRTUAL_HOST:/}
 
-
   mail:
     host: ${SPRING_MAIL_HOST:smtp.163.com}
-    password: ${SPRING_MAIL_PASS:SYtyVGEfejWbL73F}
+    password: ${SPRING_MAIL_PASS:}
     port: ${SPRING_MAIL_PORT:465}
-    username: ${SPRING_MAIL_USER:spbttest@163.com}
+    username: ${SPRING_MAIL_USER:}
     protocol: smtp
     default-encoding: UTF-8
     properties:
@@ -74,6 +42,11 @@ spring:
       mail.smtp.timeout: 3000
       mail.smtp.writetimeout: 5000
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
   sql:
     init:
       mode: always
@@ -82,34 +55,40 @@ spring:
 server:
   port: 8080
 
+app:
+  # 上传文件保存目录，默认是启动目录下的 uploads
+  upload-dir: ${APP_UPLOAD_DIR:./uploads}
 
 mybatis-plus:
-  type-aliases-package: main.index.meprojectone.entity    # 别名扫描包
-#  —————————————————————— 以下全是默认值 —————————————————————— #
-  mapper-locations: classpath*:/mapper/**/*.xml           # xml 文件地址
+  type-aliases-package: main.index.meprojectone.domain.entity
+  mapper-locations: classpath*:/mapper/**/*.xml
   configuration:
-    map-underscore-to-camel-case: true                    # 下划线 & 驼峰映射
+    map-underscore-to-camel-case: true
   global-config:
     db-config:
-      id-type: auto                                       # 这个不是默认值
-      logic-delete-field: isDelete                        # 全局逻辑删除的实体字段名，Boolean / Integer
-      logic-delete-value: 1                               # 逻辑已删除值 （默认值 1 ）
-      logic-not-delete-value: 0                           # 逻辑未删除值 （默认值 0 ）
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
 springdoc:
   api-docs:
     enabled: true
   swagger-ui:
     enabled: true
 
-
+# ===== JWT：生产环境请通过环境变量覆盖默认密钥 =====
 jwt-ps:
-#  user 密钥
-  u-re-ps: 1234567890
-  u-acc-ps: 123789456
+  u-re-ps: ${JWT_USER_REFRESH_SECRET:1234567890}
+  u-acc-ps: ${JWT_USER_ACCESS_SECRET:123789456}
+  a-re-ps: ${JWT_ADMIN_REFRESH_SECRET:987654321}
+  a-acc-ps: ${JWT_ADMIN_ACCESS_SECRET:9887321654}
+  re-ttl: ${JWT_REFRESH_TTL:604800000}   # 7 天
+  acc-ttl: ${JWT_ACCESS_TTL:1800000}     # 30 分钟
 
-# admin 密钥
-  a-re-ps: 987654321
-  a-acc-ps: 9887321654
-
-  re-ttl: 604800000    # 一周
-  acc-ttl: 1800000    # 30 分钟
+# ===== DeepSeek 大模型（可选）：未配置 api-key 时自动使用本地规则模板 =====
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  api-url: ${DEEPSEEK_API_URL:https://api.deepseek.com/v1/chat/completions}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  timeout-seconds: ${DEEPSEEK_TIMEOUT:30}

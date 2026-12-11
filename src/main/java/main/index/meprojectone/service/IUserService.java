@@ -25,7 +25,9 @@ public interface IUserService extends IService<User> {
 
     Result<Map<String, Object>> userLogin(LoginDto loginDto);
 
-    Result<String> Register(RegisterDto registerDto) ;
+    Result<Map<String, Object>> refreshToken(String refreshToken);
+
+    Result<String> Register(RegisterDto registerDto);
 
     Result<List<AdminListVo>> getAdminList();
 

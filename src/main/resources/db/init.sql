@@ -3,7 +3,7 @@
    ----------------------------------------------------------------------------
    依据      : 工作区 my-project-one-frontend 的 src/views、src/stores、src/request-API
                （逐页核对，字段注释里标明页面位置）
-   数据库    : my_project_one（可改，见 CREATE DATABASE）
+   数据库名  : 默认 my-project-one（与 SPRING_MYSQL_DATABASE 保持一致，可按需修改）
    适配版本  : MySQL 5.7 / 8.0
    表数量    : 9 张
    执行方式  : mysql -u root -p < init.sql
@@ -22,11 +22,11 @@
 
 # SET NAMES utf8mb4;
 #
-# CREATE DATABASE IF NOT EXISTS `my_project_one`
+# CREATE DATABASE IF NOT EXISTS `my-project-one`
 #     DEFAULT CHARACTER SET utf8mb4
 #     DEFAULT COLLATE utf8mb4_unicode_ci;
 #
-# USE `my_project_one`;
+# USE `my-project-one`;
 
 -- 重建用（默认注释；会清空数据）
 -- DROP TABLE IF EXISTS `health_summary`, `health_suggestion`, `health_data`,
@@ -101,14 +101,14 @@ CREATE TABLE IF NOT EXISTS `family_group` (
   COMMENT = '家庭组表';
 
 -- ----------------------------------------------------------------------------
--- 4. 家庭成员表：成员类型 0 创建人 / 1 监护人 / 2 被监护人
+-- 4. 家庭成员表：成员类型 1 创建人 / 2 监护人 / 3 被监护人
 --    前端 family[].type、family[].Inviter、family[].JoinTime、user.familytype
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `family_member` (
     `id`          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
     `family_id`   BIGINT UNSIGNED NOT NULL                COMMENT '【技术】家庭组 ID（user.familyId）',
     `user_id`     BIGINT UNSIGNED NOT NULL                COMMENT '【页面】成员用户 ID（family[].name 关联）',
-    `member_type` TINYINT         NOT NULL DEFAULT 2      COMMENT '【页面】成员类型：0 创建人 / 1 监护人 / 2 被监护人（family[].type）',
+    `member_type` TINYINT         NOT NULL DEFAULT 3      COMMENT '【页面】成员类型：1 创建人 / 2 监护人 / 3 被监护人（family[].type）',
     `inviter_id`  BIGINT UNSIGNED DEFAULT NULL            COMMENT '【页面】邀请人用户 ID（family[].Inviter，创建人为 NULL）',
     `join_time`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '【页面】加入时间（family[].JoinTime）',
     PRIMARY KEY (`id`),

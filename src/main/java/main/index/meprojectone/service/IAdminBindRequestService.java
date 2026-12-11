@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
 import main.index.meprojectone.common.Result;
 import main.index.meprojectone.domain.dto.Admin.BindStatusConditionDto;
 import main.index.meprojectone.domain.dto.Admin.GetUserSDto;
+import main.index.meprojectone.domain.dto.AdminAuditDto;
 import main.index.meprojectone.domain.dto.AdminBindIdDto;
 import main.index.meprojectone.domain.entity.AdminBindRequest;
 import main.index.meprojectone.domain.vo.Admin.AdminBindUserVo;
@@ -24,6 +25,8 @@ import java.util.List;
 public interface IAdminBindRequestService extends IService<AdminBindRequest> {
 
     Result<String> bind(AdminBindIdDto adminBindIdDto);
+
+    Result<String> auditBind(AdminAuditDto auditDto, Long adminId);
 
     Result<AdminAndStatusVo> getAdminAndStatus(Long id);
 

@@ -21,4 +21,6 @@ public interface IFamilyGroupService extends IService<FamilyGroup> {
     Result<String> getNewInvitationCode(Long userId);
 
     Result<String> getOldInvitationCode(Long userId);
+
+    Result<String> dissolveFamily(Long operatorId);
 }

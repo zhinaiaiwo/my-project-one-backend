@@ -5,44 +5,66 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * 健康数据提交 / 修改参数。
+ */
 @Data
 public class HealthDataDto {
-    // id   (被录入人的id)
+
+    /** 修改时必填：health_data.id */
+    private Long id;
+
+    /** 被记录人的用户 ID */
     private Long userId;
-    // 姓名
+
+    /** 姓名（只读展示，按 userId 解析） */
     private String username;
-    // 身高     (m)
-    private BigDecimal Height;
-    // 体重     (kg)
-    private BigDecimal Weight;
-    // 舒张压   (高压   mmHg)
-    private Integer DiastolicPressure;
-    // 收缩压   （低压  mmHg）
-    private Integer SystolicBloodPressure;
-    // 血糖     (mmol/L)
-    private BigDecimal BloodSugar;
-    // 心率     (次/分)
-    private Integer HeartRate;
-    // 血样饱和度 (%)
-    private BigDecimal BloodOxygen;
-    // Bmi  BMI=体重(kg)÷身高(m)2  (kg/m2)
-    private BigDecimal BMI;
-    // 睡眠时长     (h)
+
+    /** 身高 cm */
+    private BigDecimal height;
+
+    /** 体重 kg */
+    private BigDecimal weight;
+
+    /** 舒张压 mmHg */
+    private Integer diastolicPressure;
+
+    /** 收缩压 mmHg */
+    private Integer systolicBloodPressure;
+
+    /** 血糖 mmol/L */
+    private BigDecimal bloodSugar;
+
+    /** 心率 次/分 */
+    private Integer heartRate;
+
+    /** 血氧饱和度 % */
+    private BigDecimal bloodOxygen;
+
+    /** BMI，未传时后端按身高体重计算 */
+    private BigDecimal bmi;
+
+    /** 睡眠时长 h */
     private BigDecimal sleepTime;
-    // 睡眠质量     (单选，优、良、差)
+
+    /** 睡眠质量 Excellent / Good / Poor */
     private String sleepQuality;
-    // 状态快照（点选，比打字快）
-    // 症状：['头晕', '心悸']
+
+    /** 症状，JSON 数组 */
     private List<String> symptoms;
-    // 是否服药（布尔）
+
+    /** 是否服药 */
     private Boolean isMedicationTaken;
-    // 是否空腹测量
+
+    /** 是否空腹测量 */
     private Boolean isFasting;
-    // 来源  (系统自动补充)
+
+    /** 录入人（后端以当前登录用户为准） */
     private Long recorderId;
-    // 备注
-    private String Remark;
-    // 记录时间, 自动生成, 后端生成
-    // RecordTime: new Date().toISOString(),
+
+    /** 备注 */
+    private String remark;
+
+    /** 最后更新人（后端以当前登录用户为准） */
     private Long updateBy;
 }

@@ -19,11 +19,13 @@ import java.util.List;
  */
 public interface IHealthDataService extends IService<HealthData> {
 
-    Result<String> inset(HealthDataDto healthDataDto);
+    Result<String> inset(HealthDataDto healthDataDto, Long operatorId);
+
+    Result<String> updateInformation(HealthDataDto healthDataDto, Long operatorId);
 
     Result<List<HealthDataVo>> getHealthDatas(Long userId);
 
     Result<List<HealthDataTabelVo>> getHealthDataMonthList(Long userId);
 
-    Result<String> deleteInformationById(Long informationId);
+    Result<String> deleteInformationById(Long informationId, Long operatorId);
 }
